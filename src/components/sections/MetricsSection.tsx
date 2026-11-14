@@ -9,35 +9,34 @@ const metrics = [
   { value: 25, suffix: "+", label: "Years of\nExcellence" },
   { value: 15, suffix: "+", label: "Projects\nDelivered" },
   { value: 100, suffix: "%", label: "OC Received\nProjects" },
-  { value: 5000, suffix: "+", label: "Happy\nFamilies" },
 ];
 
-function Counter({ target }: { target: number }) {
+function Counter({ target, start }: { target: number; start: boolean }) {
   const ref = useRef<HTMLSpanElement>(null);
   const hasRun = useRef(false);
-  const inView = useInView(ref, { once: true, amount: "some" });
 
   useEffect(() => {
-    if (!inView || hasRun.current || !ref.current) return;
+    if (!start || hasRun.current || !ref.current) return;
     hasRun.current = true;
     const el = ref.current;
     const obj = { val: 0 };
     gsap.to(obj, {
       val: target,
       duration: 2.2,
+      delay: 0.2,
       ease: "power3.out",
       onUpdate: () => {
         el.textContent = Math.round(obj.val).toLocaleString("en-IN");
       },
     });
-  }, [inView, target]);
+  }, [start, target]);
 
   return <span ref={ref}>0</span>;
 }
 
 export default function MetricsSection() {
   const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-20%" });
+  const inView = useInView(ref, { once: true, margin: "-10%" });
 
   return (
     <section ref={ref} id="trust" className="bg-[#161616] pt-16 pb-32 lg:pt-24 lg:pb-40">
@@ -78,7 +77,7 @@ export default function MetricsSection() {
               }}
             >
               Numbers that<br />
-              <em style={{ fontStyle: "italic", color: "#E86F16" }}>speak for us.</em>
+              <em style={{ fontStyle: "normal", color: "#E86F16" }}>speak for us.</em>
             </motion.h2>
           </div>
           <motion.p
@@ -93,33 +92,33 @@ export default function MetricsSection() {
           </motion.p>
         </div>
 
-        {/* Metrics grid — 1px white lines between cells */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/8">
+        {/* Metrics grid — 3 columns with 1px border lines between cells */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 rounded-2xl overflow-hidden border border-white/10">
           {metrics.map(({ value, suffix, label }, i) => (
             <motion.div
               key={label}
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 1 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              className="bg-[#161616] p-6 sm:p-10"
+              initial={{ opacity: 0, y: 32 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.8, delay: 0.15 + i * 0.12, ease: EASE_OUT_EXPO }}
+              className="bg-[#161616] p-8 sm:p-12 lg:p-14 text-center md:text-left flex flex-col justify-center"
             >
               <div
                 className="text-white leading-none mb-4"
                 style={{
                   fontFamily: "var(--font-cinzel)",
-                  fontSize: "clamp(2.5rem,4.5vw,4rem)",
+                  fontSize: "clamp(2.75rem, 5vw, 4.5rem)",
                   fontWeight: 300,
                 }}
               >
-                <Counter target={value} />
+                <Counter target={value} start={inView} />
                 <span style={{ color: "#E86F16" }}>{suffix}</span>
               </div>
               <div
-                className="text-white/35 whitespace-pre-line leading-relaxed"
+                className="text-white/40 whitespace-pre-line leading-relaxed"
                 style={{
                   fontFamily: "var(--font-josefin)",
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.1em",
+                  fontSize: "0.75rem",
+                  letterSpacing: "0.14em",
                   textTransform: "uppercase",
                 }}
               >

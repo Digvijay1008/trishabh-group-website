@@ -1,29 +1,39 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { motion, useInView } from "framer-motion";
+import { CalendarCheck, Award, Layers, HeartHandshake, ArrowRight, ShieldCheck } from "lucide-react";
 import { EASE_OUT_EXPO } from "@/lib/easing";
 
 const pillars = [
   {
     no: "01",
     title: "Delivered on Time",
-    body: "We know that waiting for your home is stressful. That's why we stick strictly to our timelines and ensure the Occupancy Certificate (OC) is ready before you move in.",
+    icon: CalendarCheck,
+    body: "We stick strictly to our timelines and ensure the Occupancy Certificate (OC) is ready before you move in.",
+    tag: "100% OC Guarantee",
   },
   {
     no: "02",
     title: "Built to Last",
-    body: "We never cut corners. From the deep foundation to the final coat of paint, we use high-quality materials because your family's safety and comfort come first.",
+    icon: Award,
+    body: "From the deep foundation to the final finish, we use certified high-grade materials because your family's safety comes first.",
+    tag: "Engineered For Generations",
   },
   {
     no: "03",
     title: "Complete Transparency",
-    body: "No hidden costs and no confusing jargon. We believe in clear, straightforward communication so you always know exactly what you are paying for.",
+    icon: Layers,
+    body: "No hidden costs and no confusing jargon. We believe in clear, straightforward communication throughout your home journey.",
+    tag: "Zero Hidden Charges",
   },
   {
     no: "04",
     title: "Here for You, Always",
-    body: "Handing over the keys isn't the end of our journey together. Our dedicated support team is always just a call away, ready to help you settle in comfortably.",
+    icon: HeartHandshake,
+    body: "Handing over the keys isn't the end of our journey. Our dedicated relationship team continues well beyond possession.",
+    tag: "Lifelong Customer Care",
   },
 ];
 
@@ -32,104 +42,173 @@ export default function WhySection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section ref={ref} id="why" className="bg-[#FAF9F7] py-20 lg:py-32 border-t border-[#E7E2D9]">
+    <section ref={ref} id="why" className="bg-[#FAF9F7] py-20 lg:py-32 border-t border-[#E7E2D9] overflow-hidden">
       <div className="container-luxury">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24">
-          {/* Left — sticky heading */}
-          <div className="lg:sticky lg:top-[120px] lg:self-start">
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-              className="flex items-center gap-4 mb-8"
-            >
-              <div className="w-10 h-px bg-[#E86F16]" />
-              <span
-                className="text-[#3F3F46]/60"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          {/* Left Column — Editorial Heading, Narrative & Trust Card (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+                className="flex items-center gap-4 mb-6"
+              >
+                <div className="w-10 h-px bg-[#E86F16]" />
+                <span
+                  className="text-[#3F3F46]/60"
+                  style={{
+                    fontFamily: "var(--font-josefin)",
+                    fontSize: "0.6875rem",
+                    letterSpacing: "0.25em",
+                    textTransform: "uppercase",
+                  }}
+                >
+                  The Trishabh Standard
+                </span>
+              </motion.div>
+
+              <motion.h2
+                initial={{ opacity: 0, y: 24 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.8, delay: 0.08, ease: EASE_OUT_EXPO }}
+                className="text-[#161616] mb-8 leading-[1.08]"
                 style={{
-                  fontFamily: "var(--font-josefin)",
-                  fontSize: "0.6875rem",
-                  letterSpacing: "0.25em",
-                  textTransform: "uppercase",
+                  fontFamily: "var(--font-cinzel)",
+                  fontSize: "clamp(2.25rem, 3.8vw, 3.75rem)",
+                  fontWeight: 400,
+                  letterSpacing: "-0.01em",
                 }}
               >
-                The Trishabh Standard
-              </span>
+                Building homes<br />
+                <span style={{ color: "#E86F16" }}>you can trust,</span><br />
+                for generations.
+              </motion.h2>
+
+              <motion.p
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.18, ease: EASE_OUT_EXPO }}
+                className="text-[#3F3F46]/75 leading-relaxed text-sm sm:text-base max-w-lg mb-8"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                At Trishabh Group, we know that buying a home is deeply personal. It&apos;s not just a transaction, it&apos;s a milestone. That&apos;s why we focus on absolute transparency, reliable quality, and keeping our word — so you can focus on building memories.
+              </motion.p>
+
+              <motion.div
+                initial={{ opacity: 0, y: 16 }}
+                animate={inView ? { opacity: 1, y: 0 } : {}}
+                transition={{ duration: 0.7, delay: 0.25, ease: EASE_OUT_EXPO }}
+              >
+                <Link
+                  href="/about"
+                  className="inline-flex items-center gap-4 py-3.5 px-6 rounded-full bg-[#161616] hover:bg-[#E86F16] text-white transition-all duration-300 shadow-md group w-fit"
+                >
+                  <span
+                    className="tracking-[0.16em] uppercase text-[0.6875rem] font-medium"
+                    style={{ fontFamily: "var(--font-josefin)" }}
+                  >
+                    The Trishabh Standard
+                  </span>
+                  <div className="w-7 h-7 rounded-full bg-[#E86F16] group-hover:bg-white text-white group-hover:text-[#E86F16] flex items-center justify-center transition-colors duration-300">
+                    <ArrowRight size={13} className="group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </Link>
+              </motion.div>
+            </div>
+
+            {/* Clean Architectural Trust Card (No photos) */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.9, delay: 0.35, ease: EASE_OUT_EXPO }}
+              className="mt-12 p-6 sm:p-7 rounded-2xl bg-white border border-[#E7E2D9] shadow-[0_4px_24px_-4px_rgba(22,22,22,0.04)] relative overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-1.5 h-full bg-[#E86F16]" />
+              <div className="flex items-center gap-3 text-[#E86F16] mb-2.5">
+                <ShieldCheck size={18} />
+                <span
+                  className="text-[11px] tracking-[0.2em] uppercase font-semibold"
+                  style={{ fontFamily: "var(--font-josefin)" }}
+                >
+                  Our Ironclad Promise
+                </span>
+              </div>
+              <p
+                className="text-xs sm:text-[0.8125rem] text-[#3F3F46]/75 leading-relaxed"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                Every square foot we construct is certified, compliant, and backed by over 25 years of on-time deliveries with 100% OC across Mumbai.
+              </p>
             </motion.div>
-
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.8, delay: 0.08, ease: EASE_OUT_EXPO }}
-              className="text-[#161616] mb-8"
-              style={{
-                fontFamily: "var(--font-cinzel)",
-                fontSize: "clamp(2.25rem, 4vw, 4rem)",
-                fontWeight: 400,
-                lineHeight: 1.1,
-                letterSpacing: "-0.01em",
-              }}
-            >
-              Building homes<br />
-              <em style={{ fontStyle: "italic", color: "#E86F16" }}>you can trust,</em><br />
-              for generations.
-            </motion.h2>
-
-            <motion.p
-              initial={{ opacity: 0, y: 16 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.7, delay: 0.18, ease: EASE_OUT_EXPO }}
-              className="text-[#3F3F46]/70 leading-relaxed max-w-md"
-              style={{ fontFamily: "var(--font-josefin)", fontSize: "1.0625rem" }}
-            >
-              At Trishabh Group, we know that buying a home is deeply personal. It's not just a transaction; it's a milestone. That's why we focus on absolute transparency, reliable quality, and keeping our word — so you can focus on building memories.
-            </motion.p>
           </div>
 
-          {/* Right — pillars */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 lg:gap-8 mt-12 lg:mt-0">
-            {pillars.map(({ no, title, body }, i) => (
+          {/* Right Column — 2x2 Grid of 4 Pure Luxury Architectural Cards (7 cols) */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+            {pillars.map(({ no, title, icon: Icon, body, tag }, i) => (
               <motion.div
                 key={no}
-                initial={{ opacity: 0, y: 40 }}
+                initial={{ opacity: 0, y: 36 }}
                 animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.9, delay: 0.15 + i * 0.1, ease: EASE_OUT_EXPO }}
-                className="bg-white border border-[#E7E2D9]/70 p-8 lg:p-10 rounded-[2rem] group hover:-translate-y-1.5 hover:border-[#E86F16]/30 hover:shadow-[0_20px_40px_-12px_rgba(232,111,22,0.08)] transition-all duration-500 flex flex-col justify-between"
+                transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: EASE_OUT_EXPO }}
+                className="group bg-white rounded-2xl border border-[#E7E2D9] p-7 sm:p-8 flex flex-col justify-between hover:border-[#E86F16]/50 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(232,111,22,0.12)] transition-all duration-500 relative overflow-hidden"
                 style={{ minHeight: "260px" }}
               >
+                {/* Subtle top hover reveal line */}
+                <div className="absolute top-0 left-0 w-0 h-[2px] bg-[#E86F16] group-hover:w-full transition-all duration-500" />
+
+                {/* Top Row: Icon + Numeral */}
                 <div>
-                  <span
-                    className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-[#FAF9F7] text-[#E86F16] mb-8 border border-[#E7E2D9] group-hover:bg-[#E86F16] group-hover:text-white transition-colors duration-500"
-                    style={{
-                      fontFamily: "var(--font-josefin)",
-                      fontSize: "0.8125rem",
-                      letterSpacing: "0.15em",
-                      fontWeight: 500,
-                    }}
-                  >
-                    {no}
-                  </span>
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-xl bg-[#FAF9F7] border border-[#E7E2D9] group-hover:bg-[#E86F16] group-hover:border-[#E86F16] flex items-center justify-center text-[#E86F16] group-hover:text-white transition-all duration-500 shadow-sm">
+                      <Icon size={20} strokeWidth={1.75} />
+                    </div>
+                    <span
+                      className="text-2xl font-light text-[#161616]/25 group-hover:text-[#E86F16] transition-colors duration-300"
+                      style={{ fontFamily: "var(--font-cinzel)" }}
+                    >
+                      {no}
+                    </span>
+                  </div>
+
                   <h3
-                    className="text-[#161616] mb-4"
+                    className="text-[#161616] group-hover:text-[#E86F16] mb-3 transition-colors duration-300"
                     style={{
                       fontFamily: "var(--font-cinzel)",
-                      fontSize: "1.375rem",
-                      fontWeight: 500,
+                      fontSize: "1.25rem",
+                      fontWeight: 600,
                       lineHeight: 1.25,
+                      letterSpacing: "0.01em",
                     }}
                   >
                     {title}
                   </h3>
+
+                  <p
+                    className="text-[#3F3F46]/70 leading-relaxed text-xs sm:text-[0.875rem]"
+                    style={{ fontFamily: "var(--font-josefin)", lineHeight: "1.7" }}
+                  >
+                    {body}
+                  </p>
                 </div>
-                <p
-                  className="text-[#3F3F46]/70 leading-relaxed"
-                  style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
-                >
-                  {body}
-                </p>
+
+                {/* Bottom Row: Refined Tag Badge + Micro Arrow */}
+                <div className="pt-6 mt-6 border-t border-[#E7E2D9]/70 flex items-center justify-between">
+                  <span
+                    className="text-[#161616]/75 group-hover:text-[#E86F16] text-[10px] tracking-[0.16em] uppercase font-semibold transition-colors duration-300"
+                    style={{ fontFamily: "var(--font-josefin)" }}
+                  >
+                    {tag}
+                  </span>
+                  <div className="w-6 h-6 rounded-full bg-[#FAF9F7] group-hover:bg-[#E86F16]/10 flex items-center justify-center text-[#3F3F46]/40 group-hover:text-[#E86F16] transition-all duration-300">
+                    <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
+                  </div>
+                </div>
               </motion.div>
             ))}
           </div>
+
         </div>
       </div>
     </section>

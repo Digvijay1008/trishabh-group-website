@@ -16,7 +16,7 @@ const projects = [
     name: "Trishabh Miraya",
     slug: "trishabh-miraya",
     location: "Chembur, Mumbai",
-    type: "2 BHK & Jodi Options (4 & 5 BHK)",
+    type: "2 & 4 BHK Luxury Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
     area: "2.1 Acres",
@@ -31,7 +31,7 @@ const projects = [
     name: "Trishabh Aura",
     slug: "trishabh-aura",
     location: "Chembur, Mumbai",
-    type: "2 & 2.5 BHK Golf-View Residences",
+    type: "2 BHK with Balcony & 2.5 BHK Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
     area: "8 Floors",
@@ -83,16 +83,28 @@ function ProjectCard({
       initial={{ opacity: 0, y: 40 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, delay: index * 0.14, ease: EASE_OUT_EXPO }}
-      className="group bg-white border border-[#E7E2D9] rounded-sm overflow-hidden hover:border-[#E86F16]/25 transition-colors duration-500 will-change-transform"
-      style={{ boxShadow: "0 4px 32px -4px rgba(22,22,22,0.06)", transform: "translateZ(0)" }}
+      className="group bg-white border border-[#E7E2D9] rounded-2xl overflow-hidden hover:border-[#E86F16]/50 hover:-translate-y-2 hover:shadow-[0_24px_50px_-10px_rgba(232,111,22,0.18)] transition-all duration-500 will-change-transform cursor-pointer"
+      style={{ boxShadow: "0 10px 30px -5px rgba(22,22,22,0.06)", transform: "translateZ(0)" }}
     >
       <Link href={project.slug ? `/projects/${project.slug}` : "#"} className="block h-full">
         {/* Image panel — architectural illustration */}
-        <div className="h-[260px] relative overflow-hidden" style={{ background: project.bgBase }}>
+        <div className="h-[270px] relative overflow-hidden" style={{ background: project.bgBase }}>
           {isSanity && project.mainImage?.asset?.url ? (
-            <Image src={project.mainImage.asset.url} alt={project.title} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+            <Image
+              src={project.mainImage.asset.url}
+              alt={project.title}
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           ) : project.image ? (
-            <Image src={project.image} alt={project.name} fill className="object-cover" sizes="(max-width: 768px) 100vw, 50vw" />
+            <Image
+              src={project.image}
+              alt={project.name}
+              fill
+              className="object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+              sizes="(max-width: 768px) 100vw, 50vw"
+            />
           ) : (
             <svg className="w-full h-full" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice">
               <defs>
@@ -179,10 +191,20 @@ function ProjectCard({
             </svg>
           )}
 
-          {/* Status badge */}
-          <div className="absolute top-4 right-4">
+          {/* Hover overlay hint */}
+          <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center pointer-events-none">
             <span
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md text-[#161616] text-[0.6875rem] font-medium tracking-wider uppercase shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-all duration-300"
+              style={{ fontFamily: "var(--font-josefin)" }}
+            >
+              View Residence Experience <ArrowRight size={12} className="text-[#E86F16]" />
+            </span>
+          </div>
+
+          {/* Status badge */}
+          <div className="absolute top-4 right-4 z-10">
+            <span
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-md"
               style={{
                 background: s.bg,
                 color: s.text,
@@ -204,36 +226,36 @@ function ProjectCard({
           </div>
 
           {/* Orange reveal line on hover */}
-          <div className="absolute top-0 left-0 w-[3px] h-0 bg-[#E86F16] group-hover:h-full transition-all duration-700" />
+          <div className="absolute top-0 left-0 w-[4px] h-0 bg-[#E86F16] group-hover:h-full transition-all duration-500 z-10" />
         </div>
 
         {/* Card body */}
-        <div className="p-6">
+        <div className="p-7">
           <div className="flex items-start justify-between mb-3">
             <div>
               <h3
-                className="text-[#161616]"
+                className="text-[#161616] group-hover:text-[#E86F16] transition-colors duration-300"
                 style={{
                   fontFamily: "var(--font-cormorant)",
-                  fontSize: "1.375rem",
-                  fontWeight: 400,
+                  fontSize: "1.5rem",
+                  fontWeight: 500,
                   lineHeight: 1.2,
                 }}
               >
                 {project.title || project.name}
               </h3>
               <div
-                className="flex items-center gap-1 text-[#3F3F46]/50 mt-1"
+                className="flex items-center gap-1.5 text-[#3F3F46]/60 mt-1"
                 style={{ fontFamily: "var(--font-inter)", fontSize: "0.75rem" }}
               >
-                <MapPin size={10} />
+                <MapPin size={11} className="text-[#E86F16]" />
                 {project.location}
               </div>
             </div>
           </div>
 
           <p
-            className="text-[#3F3F46]/60 mb-4"
+            className="text-[#3F3F46]/70 mb-4"
             style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem" }}
           >
             {project.configurations || project.type || project.shortDescription}
@@ -242,7 +264,7 @@ function ProjectCard({
           {/* Specs */}
           {!isSanity && (
             <div
-              className="grid grid-cols-3 gap-3 py-4 border-y border-[#E7E2D9] mb-4"
+              className="grid grid-cols-3 gap-3 py-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 px-3 rounded-xl"
             >
               {[
                 { val: project.area, lbl: "Land Area" },
@@ -251,13 +273,13 @@ function ProjectCard({
               ].map(({ val, lbl }) => (
                 <div key={lbl}>
                   <div
-                    className="text-[#161616] font-medium"
+                    className="text-[#161616] font-semibold"
                     style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem" }}
                   >
                     {val}
                   </div>
                   <div
-                    className="text-[#3F3F46]/40 mt-0.5"
+                    className="text-[#3F3F46]/50 mt-0.5"
                     style={{
                       fontFamily: "var(--font-inter)",
                       fontSize: "0.5625rem",
@@ -272,43 +294,18 @@ function ProjectCard({
             </div>
           )}
 
-          {/* Price + CTA */}
-          <div className="flex items-end justify-between">
-            <div>
-              <div
-                className="text-[#3F3F46]/40"
-                style={{
-                  fontFamily: "var(--font-inter)",
-                  fontSize: "0.5625rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                }}
+          {/* Action CTA — prominent luxury interactive button */}
+          <div className="pt-2">
+            <div className="w-full py-3.5 px-5 rounded-full bg-[#161616] group-hover:bg-[#E86F16] text-white flex items-center justify-between transition-all duration-300 shadow-sm group-hover:shadow-[0_8px_24px_rgba(232,111,22,0.35)]">
+              <span
+                className="font-medium tracking-[0.14em] uppercase text-[0.6875rem]"
+                style={{ fontFamily: "var(--font-josefin)" }}
               >
-                Starting From
+                Explore Residence & Plans
+              </span>
+              <div className="w-6 h-6 rounded-full bg-white/10 group-hover:bg-white text-white group-hover:text-[#E86F16] flex items-center justify-center transition-all duration-300">
+                <ArrowRight size={12} className="group-hover:translate-x-0.5 transition-transform duration-300" />
               </div>
-              <div
-                className="text-[#E86F16] mt-0.5"
-                style={{
-                  fontFamily: "var(--font-cormorant)",
-                  fontSize: "1.375rem",
-                  fontWeight: 400,
-                }}
-              >
-                {project.price || "Price on Request"}
-              </div>
-            </div>
-            <div
-              className="inline-flex items-center gap-1.5 group-hover:text-[#E86F16] text-[#161616] transition-colors duration-300"
-              style={{
-                fontFamily: "var(--font-inter)",
-                fontSize: "0.625rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                fontWeight: 500,
-              }}
-            >
-              Enquire Now
-              <ArrowRight size={10} className="transition-transform duration-300 group-hover:translate-x-1" />
             </div>
           </div>
         </div>
@@ -392,7 +389,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
                 letterSpacing: "-0.02em",
               }}
             >
-              Ongoing<br /><em style={{ fontStyle: "italic" }}>Projects</em>
+              Ongoing<br /><em style={{ fontStyle: "normal" }}>Projects</em>
             </motion.h2>
           </div>
 

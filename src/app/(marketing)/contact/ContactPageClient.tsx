@@ -8,6 +8,7 @@ import { EASE_OUT_EXPO } from "@/lib/easing";
 export default function ContactPageClient() {
   const [formData, setFormData] = useState({
     name: "",
+    email: "",
     phone: "",
     remarks: ""
   });
@@ -51,7 +52,7 @@ export default function ContactPageClient() {
               letterSpacing: "-0.02em",
             }}
           >
-            Schedule a <em style={{ fontStyle: "italic", color: "#E86F16" }}>Private Viewing</em>
+            Schedule a <em style={{ fontStyle: "normal", color: "#E86F16" }}>Private Viewing</em>
           </motion.h1>
         </div>
 
@@ -84,7 +85,7 @@ export default function ContactPageClient() {
 
               <div className="flex items-center gap-4">
                 <Mail className="text-[#E86F16] shrink-0" size={20} />
-                <p className="font-inter text-[#3F3F46]">sales@trishabh.com</p>
+                <p className="font-inter text-[#3F3F46]">info@trishabh.com</p>
               </div>
             </div>
 
@@ -152,16 +153,28 @@ export default function ContactPageClient() {
                       />
                     </div>
                     <div>
-                      <label className="block text-xs uppercase tracking-widest text-[#3F3F46]/60 mb-2 font-inter">Mobile Number *</label>
+                      <label className="block text-xs uppercase tracking-widest text-[#3F3F46]/60 mb-2 font-inter">Email Address *</label>
                       <input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        placeholder="+91 99203 87722"
+                        type="email"
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        placeholder="john@example.com"
                         className="w-full bg-[#FAF9F7] border border-[#E7E2D9] px-4 py-3 font-inter text-sm text-[#161616] focus:outline-none focus:border-[#E86F16] transition-colors rounded-sm placeholder:text-[#3F3F46]/30"
                         required
                       />
                     </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs uppercase tracking-widest text-[#3F3F46]/60 mb-2 font-inter">Mobile Number *</label>
+                    <input
+                      type="tel"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                      placeholder="+91 99203 87722"
+                      className="w-full bg-[#FAF9F7] border border-[#E7E2D9] px-4 py-3 font-inter text-sm text-[#161616] focus:outline-none focus:border-[#E86F16] transition-colors rounded-sm placeholder:text-[#3F3F46]/30"
+                      required
+                    />
                   </div>
 
                   <div>

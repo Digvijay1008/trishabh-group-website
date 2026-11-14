@@ -58,7 +58,7 @@ export default function RedevelopmentPage() {
             }}
           >
             Reimagining Legacies.<br />
-            <em style={{ fontStyle: "italic", color: "#E86F16" }}>Redefining Lives.</em>
+            <em style={{ fontStyle: "normal", color: "#E86F16" }}>Redefining Lives.</em>
           </motion.h1>
 
           <motion.p

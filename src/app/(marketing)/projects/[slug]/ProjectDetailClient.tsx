@@ -13,8 +13,8 @@ const projectsData = {
   "trishabh-miraya": {
     name: "Trishabh Miraya",
     location: "Chembur, Mumbai",
-    type: "2 BHK & Jodi Options (4 & 5 BHK)",
-    configurations: "2 BHK (737 sq.ft) | Jodi Options for 4 & 5 BHK",
+    type: "2 & 4 BHK Luxury Residences",
+    configurations: "2 BHK & 4 BHK Custom Jodi Residences",
     price: "Price on Request",
     status: "Ongoing",
     area: "2.1 Acres",
@@ -24,7 +24,7 @@ const projectsData = {
     towerColor: "#8C7B6B",
     highlight: "#C8A870",
     image: "/images/elevations/trishabh-miraya.jpg",
-    vision: "Designed for the modern connoisseur, Miraya stands as an architectural landmark in Chembur. It seamlessly balances biophilic design principles with refined, uncompromising quality. Offering expansive 2 BHK residences with bespoke Jodi options for lavish 4 BHK and 5 BHK custom layouts.",
+    vision: "Designed for the modern connoisseur, Miraya stands as an architectural landmark in Chembur. It seamlessly balances biophilic design principles with refined, uncompromising quality. Offering expansive 2 BHK residences and bespoke Jodi options for lavish 4 BHK custom layouts.",
     amenities: ["Infinity Edge Pool", "Private Cinema", "Sky Lounge", "State-of-the-art Gym", "Zen Garden"],
     dedicatedWebsite: "https://trishabhmiraya.com/",
     floorPlans: [
@@ -37,7 +37,8 @@ const projectsData = {
   "trishabh-aura": {
     name: "Trishabh Aura",
     location: "Chembur, Mumbai",
-    type: "2 & 2.5 BHK Golf-View Residences",
+    type: "2 BHK with Balcony & 2.5 BHK Residences",
+    configurations: "2 BHK with Balcony & 2.5 BHK Residences",
     price: "Price on Request",
     status: "Ongoing",
     area: "8 Floors",
@@ -216,6 +217,29 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
     notFound();
   }
 
+  // Fullscreen interactive embed of the dedicated microsite
+  if (slug === "trishabh-miraya" || project.dedicatedWebsite) {
+    const embedUrl = project.dedicatedWebsite || "https://trishabhmiraya.com/";
+    return (
+      <div className="fixed inset-0 z-[99999] bg-white w-screen h-[100dvh]">
+        <Link
+          href="/projects"
+          className="fixed top-5 left-5 z-[100000] inline-flex items-center gap-2 bg-[#161616]/90 hover:bg-[#E86F16] text-white px-4 py-2.5 rounded-full text-xs uppercase tracking-wider backdrop-blur-md shadow-2xl transition-all duration-300"
+          style={{ fontFamily: "var(--font-josefin)" }}
+        >
+          <ArrowLeft size={13} />
+          <span>Trishabh Group</span>
+        </Link>
+        <iframe
+          title={`Dedicated website for ${project.name || "Trishabh Miraya"}`}
+          src={embedUrl}
+          className="w-full h-full border-none"
+          allowFullScreen
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="bg-white min-h-[100dvh]">
       {/* Immersive Hero */}
@@ -321,7 +345,7 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
               </div>
               <h2 className="text-[#161616] mb-8" style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(1.75rem, 4vw, 2.5rem)", lineHeight: 1.2 }}>
                 Where architecture meets<br />
-                <em style={{ fontStyle: "italic", color: "#E86F16" }}>absolute perfection.</em>
+                <em style={{ fontStyle: "normal", color: "#E86F16" }}>absolute perfection.</em>
               </h2>
               
               {isSanity && project.fullDescription ? (
@@ -472,7 +496,7 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
                     { label: "Site Address", value: project.siteAddress },
                     { label: "Configuration Available", value: project.configurations || project.type },
                     { label: "Current Status", value: project.statusDetailed || project.status },
-                    { label: "Starting Price", value: project.price },
+                    { label: "Starting Price", value: project.price && project.price !== "Price on Request" ? project.price : null },
                     { label: "Land Parcel", value: project.area },
                     { label: "Total Residences", value: project.units },
                     { label: "Completion Date", value: project.completion !== "Completed" ? project.completion : null },
@@ -531,7 +555,7 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
                   </span>
                 </div>
                 <h3 className="text-white text-3xl lg:text-4xl" style={{ fontFamily: "var(--font-cinzel)", fontWeight: 400, letterSpacing: "-0.01em" }}>
-                  Interactive <em style={{ color: "#E86F16", fontStyle: "italic" }}>{project.name}</em> Showcase
+                  Interactive <em style={{ color: "#E86F16", fontStyle: "normal" }}>{project.name}</em> Showcase
                 </h3>
               </div>
               <a

@@ -4,8 +4,22 @@ import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import Magnetic from "@/components/ui/Magnetic";
+
+function WhatsAppIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 175.216 175.552"
+      width={size}
+      height={size}
+      fill="currentColor"
+    >
+      <path d="M87.882 14.14c-40.598 0-73.604 33.006-73.604 73.604 0 12.968 3.372 25.602 9.783 36.76l-10.396 37.953 38.874-10.196c10.76 5.858 22.898 8.944 35.343 8.944 40.598 0 73.604-33.006 73.604-73.604 0-19.662-7.654-38.148-21.56-52.054-13.906-13.906-32.392-21.407-52.044-21.407zm0 134.76c-11.294 0-22.36-3.036-31.998-8.774l-2.296-1.362-23.806 6.244 6.352-23.21-1.496-2.38c-6.312-10.034-9.646-21.626-9.646-33.564 0-33.71 27.432-61.142 61.142-61.142 16.336 0 31.688 6.362 43.232 17.906 11.544 11.544 17.898 26.896 17.898 43.236-.052 33.762-27.484 61.046-61.382 61.046zm33.52-45.756c-1.84-.92-10.876-5.366-12.564-5.978-1.688-.612-2.916-.92-4.144.92-1.228 1.84-4.756 5.978-5.832 7.206-1.076 1.228-2.152 1.38-3.992.46-1.84-.92-7.768-2.862-14.79-9.128-5.468-4.876-9.156-10.902-10.232-12.742-1.076-1.84-.114-2.836.808-3.752.828-.828 1.84-2.152 2.76-3.228.92-1.076 1.228-1.84 1.84-3.068.612-1.228.306-2.304-.154-3.228-.46-.92-4.144-9.986-5.68-13.678-1.496-3.588-3.016-3.1-4.144-3.16-1.076-.052-2.304-.064-3.532-.064-1.228 0-3.228.46-4.916 2.304-1.688 1.84-6.444 6.3-6.444 15.364 0 9.064 6.6 17.82 7.52 19.048.92 1.228 12.98 19.816 31.456 27.8 4.394 1.898 7.824 3.032 10.498 3.88 4.412 1.404 8.428 1.206 11.604.732 3.54-.528 10.876-4.448 12.412-8.744 1.536-4.296 1.536-7.98 1.076-8.744-.46-.768-1.688-1.228-3.528-2.148z" />
+    </svg>
+  );
+}
 
 const navItems = [
   {
@@ -52,7 +66,7 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-6 left-1/2 z-50 transition-all duration-500 w-full lg:w-max px-4 lg:px-0`}
       >
-        <div className={`rounded-full p-2 pl-6 pr-2.5 flex items-center justify-between lg:justify-start lg:gap-16 border border-white/80 transition-all duration-500 ${
+        <div className={`rounded-full p-2 pl-5 pr-2 flex items-center justify-between lg:justify-start lg:gap-8 border border-white/80 transition-all duration-500 ${
           scrolled 
             ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)]" 
             : "bg-white/90 backdrop-blur-md shadow-lg"
@@ -123,39 +137,41 @@ export default function Navbar() {
             ))}
           </nav>
 
-          {/* Desktop Enquire CTA — Button-in-Button Architecture */}
-          <div className="hidden lg:flex items-center ml-2">
-            <Magnetic intensity={0.15}>
-              <Link
-                href="/contact"
-                className="group relative inline-flex items-center gap-2.5 bg-[#161616] hover:bg-[#E86F16] text-white pl-4 pr-1.5 py-1.5 rounded-full transition-all duration-300 shadow-sm hover:shadow-[0_4px_20px_rgba(232,111,22,0.35)] active:scale-[0.98]"
+          {/* Desktop WhatsApp CTA — Clean Circular Icon */}
+          <div className="hidden lg:flex items-center ml-1">
+            <Magnetic intensity={0.2}>
+              <a
+                href="https://wa.me/919920387722?text=Hello,%20I%20am%20interested%20in%20Trishabh%20Group%20projects."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-[#25D366] hover:bg-[#20ba5a] text-white flex items-center justify-center shadow-sm hover:shadow-[0_4px_16px_rgba(37,211,102,0.4)] hover:scale-105 active:scale-95 transition-all duration-300"
+                aria-label="Chat on WhatsApp"
+                title="Chat on WhatsApp"
               >
-                <span
-                  style={{
-                    fontFamily: "var(--font-josefin)",
-                    fontSize: "10.5px",
-                    letterSpacing: "0.14em",
-                    textTransform: "uppercase",
-                    fontWeight: 600,
-                  }}
-                >
-                  Enquire
-                </span>
-                <div className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-white text-white group-hover:text-[#E86F16]">
-                  <ArrowRight size={11} className="transition-colors duration-300" />
-                </div>
-              </Link>
+                <WhatsAppIcon size={19} />
+              </a>
             </Magnetic>
           </div>
 
-          {/* Mobile Menu Toggle */}
-          <button
-            className="lg:hidden text-[#161616]"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+          {/* Mobile Right Controls */}
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <a
+              href="https://wa.me/919920387722?text=Hello,%20I%20am%20interested%20in%20Trishabh%20Group%20projects."
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-8 h-8 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-sm active:scale-95 transition-transform"
+              aria-label="Chat on WhatsApp"
+            >
+              <WhatsAppIcon size={16} />
+            </a>
+            <button
+              className="text-[#161616] p-1"
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label="Toggle menu"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
+          </div>
         </div>
       </motion.header>
 

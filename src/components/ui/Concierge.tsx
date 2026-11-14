@@ -13,7 +13,20 @@ type Message = {
   component?: React.ReactNode;
 };
 
-const BOT_AVATAR = "/logo.png"; // We'll just use a generic representation or the logo
+function WhatsAppIcon({ size = 14, className = "" }: { size?: number, className?: string }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 175.216 175.552"
+      width={size}
+      height={size}
+      fill="currentColor"
+      className={className}
+    >
+      <path d="M87.882 14.14c-40.598 0-73.604 33.006-73.604 73.604 0 12.968 3.372 25.602 9.783 36.76l-10.396 37.953 38.874-10.196c10.76 5.858 22.898 8.944 35.343 8.944 40.598 0 73.604-33.006 73.604-73.604 0-19.662-7.654-38.148-21.56-52.054-13.906-13.906-32.392-21.407-52.044-21.407zm0 134.76c-11.294 0-22.36-3.036-31.998-8.774l-2.296-1.362-23.806 6.244 6.352-23.21-1.496-2.38c-6.312-10.034-9.646-21.626-9.646-33.564 0-33.71 27.432-61.142 61.142-61.142 16.336 0 31.688 6.362 43.232 17.906 11.544 11.544 17.898 26.896 17.898 43.236-.052 33.762-27.484 61.046-61.382 61.046zm33.52-45.756c-1.84-.92-10.876-5.366-12.564-5.978-1.688-.612-2.916-.92-4.144.92-1.228 1.84-4.756 5.978-5.832 7.206-1.076 1.228-2.152 1.38-3.992.46-1.84-.92-7.768-2.862-14.79-9.128-5.468-4.876-9.156-10.902-10.232-12.742-1.076-1.84-.114-2.836.808-3.752.828-.828 1.84-2.152 2.76-3.228.92-1.076 1.228-1.84 1.84-3.068.612-1.228.306-2.304-.154-3.228-.46-.92-4.144-9.986-5.68-13.678-1.496-3.588-3.016-3.1-4.144-3.16-1.076-.052-2.304-.064-3.532-.064-1.228 0-3.228.46-4.916 2.304-1.688 1.84-6.444 6.3-6.444 15.364 0 9.064 6.6 17.82 7.52 19.048.92 1.228 12.98 19.816 31.456 27.8 4.394 1.898 7.824 3.032 10.498 3.88 4.412 1.404 8.428 1.206 11.604.732 3.54-.528 10.876-4.448 12.412-8.744 1.536-4.296 1.536-7.98 1.076-8.744-.46-.768-1.688-1.228-3.528-2.148z" />
+    </svg>
+  );
+}
 
 export default function Concierge() {
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +34,7 @@ export default function Concierge() {
     {
       id: "welcome",
       sender: "bot",
-      text: "Welcome to Trishabh Group. I am your automated concierge. How may I assist you today?",
+      text: "Namaste! Welcome to Trishabh Group. I am Trishabh Bot, your personal real estate advisor. How may I assist you with our luxury residences today?",
     },
   ]);
   const [showOptions, setShowOptions] = useState(true);
@@ -102,19 +115,36 @@ export default function Concierge() {
 
   return (
     <>
-      {/* Concierge Toggle Button */}
+      {/* Concierge / Trishabh Bot Toggle Button */}
       <motion.button
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1, type: "spring", stiffness: 200, damping: 20 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#111111] text-white shadow-[0_8px_32px_rgba(0,0,0,0.2)] flex items-center justify-center hover:scale-110 active:scale-95 transition-transform duration-300 ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
-        aria-label="Open Concierge"
+        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#161616] hover:bg-[#222222] border border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.4)] flex items-center justify-center p-2.5 hover:scale-110 active:scale-95 transition-all duration-300 group ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
+        aria-label="Open Trishabh Bot"
       >
-        <MessageSquare size={24} className="text-[#E86F16]" />
+        <div className="relative w-full h-full flex items-center justify-center">
+          <Image
+            src="/images/trishabh-emblem.png"
+            alt="Trishabh Group"
+            width={34}
+            height={34}
+            className="object-contain group-hover:scale-110 transition-transform duration-300"
+            priority
+          />
+        </div>
         
-        {/* Notification Dot */}
-        <span className="absolute top-0 right-0 w-3.5 h-3.5 bg-[#E86F16] border-2 border-[#111111] rounded-full animate-pulse" />
+        {/* Pulsing Status Dot */}
+        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-[#E86F16] border-2 border-[#161616] rounded-full animate-pulse" />
+
+        {/* Hover Tooltip */}
+        <span
+          className="absolute right-[calc(100%+12px)] whitespace-nowrap bg-[#161616] text-white px-3.5 py-1.5 rounded-full text-xs font-medium opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 shadow-xl border border-white/10"
+          style={{ fontFamily: "var(--font-josefin)" }}
+        >
+          Trishabh Bot
+        </span>
       </motion.button>
 
       {/* Chat Window */}
@@ -129,20 +159,31 @@ export default function Concierge() {
             {/* Header */}
             <div className="bg-[#111111] p-4 flex items-center justify-between border-b border-white/10">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center p-1.5">
-                  <Image src="/logo.png" alt="Trishabh" width={24} height={24} className="w-full h-auto object-contain brightness-0 invert" />
+                <div className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center p-1.5 shadow-sm">
+                  <Image
+                    src="/images/trishabh-emblem.png"
+                    alt="Trishabh Bot"
+                    width={26}
+                    height={26}
+                    className="object-contain"
+                  />
                 </div>
                 <div>
-                  <h3 className="text-white text-sm font-medium tracking-wide" style={{ fontFamily: "var(--font-josefin)" }}>Trishabh Concierge</h3>
+                  <h3 className="text-white text-sm font-semibold tracking-wide" style={{ fontFamily: "var(--font-cinzel)" }}>
+                    Trishabh Bot
+                  </h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
-                    <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                    <span className="text-white/50 text-[10px] uppercase tracking-wider">Online</span>
+                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-white/60 text-[10px] uppercase tracking-wider font-medium" style={{ fontFamily: "var(--font-josefin)" }}>
+                      Online · Luxury Advisor
+                    </span>
                   </div>
                 </div>
               </div>
               <button 
                 onClick={() => setIsOpen(false)}
                 className="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center text-white/50 hover:bg-white/10 hover:text-white transition-colors"
+                aria-label="Close Trishabh Bot"
               >
                 <X size={16} />
               </button>
@@ -164,7 +205,7 @@ export default function Concierge() {
                     {msg.component}
                   </div>
                   <span className="text-[9px] text-white/30 mt-1.5 uppercase tracking-wider px-1">
-                    {msg.sender === "bot" ? "Concierge" : "You"}
+                    {msg.sender === "bot" ? "Trishabh Bot" : "You"}
                   </span>
                 </div>
               ))}

@@ -64,7 +64,7 @@ export default function CareersPage() {
             style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(3rem, 5vw, 4.5rem)", fontWeight: 400, lineHeight: 1.05 }}
           >
             Build your career with<br />
-            <em style={{ fontStyle: "italic", color: "#E86F16" }}>Trishabh Group.</em>
+            <em style={{ fontStyle: "normal", color: "#E86F16" }}>Trishabh Group.</em>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}

@@ -52,7 +52,7 @@ export default function VisionSection() {
             style={{ fontWeight: 400, letterSpacing: "-0.02em" }}
           >
             Designing<br />
-            <em className="text-[#E86F16]" style={{ fontStyle: "italic" }}>Heritage.</em>
+            <em className="text-[#E86F16]" style={{ fontStyle: "normal" }}>Heritage.</em>
           </h2>
           
           <div className="space-y-6 text-white/70 font-josefin text-base md:text-lg leading-relaxed max-w-2xl">

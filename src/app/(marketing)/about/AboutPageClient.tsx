@@ -35,7 +35,7 @@ export default function AboutPageClient() {
                 className="text-[#161616] mb-8"
                 style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(2.5rem, 4vw, 4rem)", fontWeight: 400, lineHeight: 1.1 }}
               >
-                A Legacy That Defines Sign of Experience & <em style={{ fontStyle: "italic", color: "#E86F16" }}>Tradition of Trust.</em>
+                A Legacy That Defines Sign of Experience & <em style={{ fontStyle: "normal", color: "#E86F16" }}>Tradition of Trust.</em>
               </motion.h1>
 
               <motion.div
@@ -142,7 +142,7 @@ export default function AboutPageClient() {
                     </span>
                  </div>
                  <h2 className="text-[#161616] mb-6 pr-8" style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(2rem, 3vw, 2.75rem)", lineHeight: 1.2, letterSpacing: "-0.01em" }}>
-                   Led by a legacy of entrepreneurial vision and <em style={{ fontStyle: "italic", color: "#E86F16" }}>strategic growth</em>
+                   Led by a legacy of entrepreneurial vision and <em style={{ fontStyle: "normal", color: "#E86F16" }}>strategic growth</em>
                  </h2>
                  <p className="text-[#3F3F46]/60 max-w-sm" style={{ fontFamily: "var(--font-josefin)", fontSize: "1rem", lineHeight: 1.6 }}>
                    Anchored by its founding and next-generation leaders.

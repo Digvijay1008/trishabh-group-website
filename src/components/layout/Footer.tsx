@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
+import { Phone, Mail, MapPin, ArrowUp, ShieldCheck } from "lucide-react";
 
 // Custom SVG social icons (brand icons not in lucide)
 const SocialIcons = {
@@ -40,12 +40,15 @@ const social = [
   { Icon: SocialIcons.Facebook, href: "https://www.facebook.com/trishabhgroup/", label: "Facebook" },
 ];
 
-const navLinks = [
+const navLinksCol1 = [
   { label: "The Legacy", href: "/about" },
   { label: "Current Projects", href: "/projects/current" },
   { label: "Upcoming Projects", href: "/projects/upcoming" },
   { label: "Completed Projects", href: "/projects/completed" },
   { label: "Redevelopment", href: "/redevelopment" },
+];
+
+const navLinksCol2 = [
   { label: "Gallery", href: "/gallery" },
   { label: "Careers", href: "/careers" },
   { label: "Blogs", href: "/blogs" },
@@ -55,156 +58,256 @@ const navLinks = [
 export default function Footer() {
   const year = new Date().getFullYear();
 
+  const scrollToTop = () => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
-    <footer className="relative bg-[#111111] text-white overflow-hidden">
-      {/* Noise overlay for texture */}
+    <footer className="relative bg-[#0D0D0D] text-white overflow-hidden border-t border-white/10">
+      {/* Top subtle amber gradient ambient glow */}
       <div 
-        className="absolute inset-0 opacity-[0.03] pointer-events-none mix-blend-overlay"
-        style={{ backgroundImage: "url('/noise.svg')" }}
+        className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-px bg-gradient-to-r from-transparent via-[#E86F16]/50 to-transparent pointer-events-none"
+      />
+      <div 
+        className="absolute -top-32 right-0 w-[500px] h-[500px] bg-[#E86F16]/[0.03] rounded-full blur-3xl pointer-events-none"
       />
 
-
+      {/* Massive subtle watermark behind footer */}
+      <div 
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 select-none pointer-events-none whitespace-nowrap opacity-[0.02] text-white text-center font-normal tracking-[0.25em]"
+        style={{
+          fontFamily: "var(--font-cinzel)",
+          fontSize: "clamp(4.5rem, 14vw, 12rem)",
+          lineHeight: 1,
+        }}
+      >
+        TRISHABH
+      </div>
 
       {/* ── Main Footer Grid ── */}
-      <div className="relative container-luxury pt-16 pb-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-14 border-b border-white/8">
+      <div className="relative container-luxury pt-20 pb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-14 pb-16 border-b border-white/10">
 
-          {/* Brand */}
-          <div className="lg:col-span-4 flex flex-col gap-6">
-            <Link href="/" className="inline-block group">
-              <Image
-                src="/logo.png"
-                alt="Trishabh Group"
-                width={150}
-                height={50}
-                className="h-10 w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
-              />
-            </Link>
-            <p
-              className="text-white/50 leading-relaxed text-sm"
-              style={{ fontFamily: "var(--font-josefin)", maxWidth: "280px" }}
-            >
-              Since 1999, Trishabh Group has been crafting Mumbai&apos;s most prestigious addresses with unmatched trust, 100% OC delivery, and precision engineering.
-            </p>
-            {/* Social Icons */}
-            <div className="flex items-center gap-3 pt-1">
-              {social.map(({ Icon, href, label }) => (
-                <Link
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-9 h-9 rounded-full border border-white/12 flex items-center justify-center text-white/45 hover:border-[#E86F16] hover:text-[#E86F16] hover:-translate-y-0.5 transition-all duration-300"
-                >
-                  <Icon />
-                </Link>
-              ))}
+          {/* Column 1: Brand & Legacy (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col justify-between gap-8">
+            <div className="space-y-6">
+              <Link href="/" className="inline-block group">
+                <Image
+                  src="/logo.png"
+                  alt="Trishabh Group"
+                  width={160}
+                  height={54}
+                  className="h-11 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
+                />
+              </Link>
+              <p
+                className="text-white/60 leading-relaxed text-sm max-w-md"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                Since 1999, Trishabh Group has been crafting Mumbai&apos;s most prestigious addresses with unmatched trust, 100% OC delivery, and precision engineering.
+              </p>
+
+              {/* Trust Badge Pill */}
+              <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/70 text-xs">
+                <span className="w-2 h-2 rounded-full bg-[#E86F16] animate-pulse" />
+                <span style={{ fontFamily: "var(--font-josefin)", letterSpacing: "0.08em" }}>
+                  100% OC TRACK RECORD • MUMBAI
+                </span>
+              </div>
+            </div>
+
+            {/* Social Icons with luxury hover */}
+            <div>
+              <div className="text-[10px] tracking-[0.2em] uppercase text-white/30 mb-3" style={{ fontFamily: "var(--font-josefin)" }}>
+                Follow Our Journey
+              </div>
+              <div className="flex items-center gap-3">
+                {social.map(({ Icon, href, label }) => (
+                  <Link
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-10 h-10 rounded-full bg-white/[0.03] border border-white/12 flex items-center justify-center text-white/50 hover:border-[#E86F16] hover:bg-[#E86F16] hover:text-white hover:-translate-y-1 transition-all duration-300 shadow-sm"
+                  >
+                    <Icon />
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
 
-          {/* Quick Links */}
-          <div className="lg:col-span-3 flex flex-col gap-5">
-            <h4
-              className="text-white/35 text-[10px] tracking-[0.2em] uppercase"
-              style={{ fontFamily: "var(--font-josefin)" }}
-            >
-              Navigation
-            </h4>
-            <ul className="flex flex-col gap-3.5">
-              {navLinks.map((link) => (
-                <li key={link.label}>
+          {/* Column 2: Navigation (3 cols, split in 2 clean sub-columns) */}
+          <div className="lg:col-span-3 flex flex-col gap-6">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-px bg-[#E86F16]" />
+              <h4
+                className="text-white/40 text-[11px] tracking-[0.22em] uppercase font-medium"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                Navigation
+              </h4>
+            </div>
+
+            <div className="grid grid-cols-2 gap-x-6 gap-y-3.5">
+              <div className="flex flex-col gap-3.5">
+                {navLinksCol1.map((link) => (
                   <Link
+                    key={link.label}
                     href={link.href}
-                    className="relative text-white/60 hover:text-white text-sm transition-colors duration-300 inline-flex items-center group w-fit"
+                    className="group flex items-center gap-1.5 text-white/60 hover:text-white text-sm transition-all duration-300 w-fit"
                     style={{ fontFamily: "var(--font-josefin)" }}
                   >
-                    {link.label}
-                    {/* Animated Underline */}
-                    <span className="absolute -bottom-1 left-0 w-0 h-px bg-[#E86F16] transition-all duration-500 ease-out group-hover:w-full" />
+                    <span className="text-[#E86F16] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-xs">
+                      ›
+                    </span>
+                    <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                      {link.label}
+                    </span>
                   </Link>
-                </li>
-              ))}
-            </ul>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3.5">
+                {navLinksCol2.map((link) => (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    className="group flex items-center gap-1.5 text-white/60 hover:text-white text-sm transition-all duration-300 w-fit"
+                    style={{ fontFamily: "var(--font-josefin)" }}
+                  >
+                    <span className="text-[#E86F16] opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 text-xs">
+                      ›
+                    </span>
+                    <span className="group-hover:translate-x-0.5 transition-transform duration-200">
+                      {link.label}
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
           </div>
 
-          {/* Contact */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
-            <h4
-              className="text-white/35 text-[10px] tracking-[0.2em] uppercase"
-              style={{ fontFamily: "var(--font-josefin)" }}
-            >
-              Get In Touch
-            </h4>
-            <ul className="flex flex-col gap-5">
-              <li className="flex items-start gap-4">
-                <div className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center flex-shrink-0 mt-0.5 shadow-[0_0_15px_rgba(232,111,22,0.15)] group-hover:bg-[#E86F16]/10 transition-colors">
-                  <MapPin size={13} className="text-[#E86F16]" />
+          {/* Column 3: Contact & Headquarters (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col gap-6">
+            <div className="flex items-center gap-3">
+              <div className="w-5 h-px bg-[#E86F16]" />
+              <h4
+                className="text-white/40 text-[11px] tracking-[0.22em] uppercase font-medium"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                Get In Touch
+              </h4>
+            </div>
+
+            {/* Frosted Contact Card */}
+            <div className="bg-white/[0.03] border border-white/8 rounded-2xl p-6 backdrop-blur-sm space-y-5 hover:border-white/15 transition-colors duration-300">
+              {/* Address */}
+              <div className="flex items-start gap-3.5">
+                <div className="w-9 h-9 rounded-xl bg-[#E86F16]/10 border border-[#E86F16]/20 flex items-center justify-center flex-shrink-0 mt-0.5 text-[#E86F16]">
+                  <MapPin size={15} />
                 </div>
-                <span
-                  className="text-white/55 text-sm leading-relaxed"
-                  style={{ fontFamily: "var(--font-josefin)" }}
-                >
-                  4, Rishabh shopping centre,<br />
-                  Opp. Gulmarg society, Nr. VNP & RC marg,<br />
-                  monorail station, Chembur naka,<br />
-                  Chembur (E), Mumbai 400 071.
-                </span>
-              </li>
-              <li>
+                <div className="flex-1">
+                  <div className="text-[10px] tracking-widest uppercase text-white/35 mb-1" style={{ fontFamily: "var(--font-josefin)" }}>
+                    Corporate Office
+                  </div>
+                  <span
+                    className="text-white/70 text-xs leading-relaxed block"
+                    style={{ fontFamily: "var(--font-josefin)" }}
+                  >
+                    4, Rishabh shopping centre,<br />
+                    Opp. Gulmarg society, Nr. VNP & RC marg,<br />
+                    monorail station, Chembur naka,<br />
+                    Chembur (E), Mumbai 400 071.
+                  </span>
+                </div>
+              </div>
+
+              <div className="h-px bg-white/8" />
+
+              {/* Contact Links */}
+              <div className="flex flex-col gap-2.5">
                 <a
                   href="tel:+919920387722"
-                  className="flex items-center gap-3.5 text-white/55 hover:text-white text-sm transition-colors duration-200"
+                  className="group flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/8 hover:border-[#E86F16]/50 hover:bg-[#E86F16]/10 text-white/80 hover:text-white transition-all duration-300"
                   style={{ fontFamily: "var(--font-josefin)" }}
                 >
-                  <Phone size={14} className="text-[#E86F16] flex-shrink-0" />
-                  +91 99203 87722
+                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-[#E86F16] group-hover:scale-110 transition-transform flex-shrink-0">
+                    <Phone size={14} />
+                  </div>
+                  <div className="text-xs font-medium tracking-wide">
+                    +91 99203 87722
+                  </div>
                 </a>
-              </li>
-              <li>
+
                 <a
-                  href="mailto:sales@trishabh.com"
-                  className="flex items-center gap-3.5 text-white/55 hover:text-white text-sm transition-colors duration-200"
+                  href="mailto:info@trishabh.com"
+                  className="group flex items-center gap-3 p-3 rounded-xl bg-white/[0.02] border border-white/8 hover:border-[#E86F16]/50 hover:bg-[#E86F16]/10 text-white/80 hover:text-white transition-all duration-300"
                   style={{ fontFamily: "var(--font-josefin)" }}
                 >
-                  <Mail size={14} className="text-[#E86F16] flex-shrink-0" />
-                  sales@trishabh.com
+                  <div className="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-[#E86F16] group-hover:scale-110 transition-transform flex-shrink-0">
+                    <Mail size={14} />
+                  </div>
+                  <div className="text-xs font-medium tracking-wide whitespace-nowrap">
+                    info@trishabh.com
+                  </div>
                 </a>
-              </li>
-            </ul>
+              </div>
+            </div>
           </div>
 
         </div>
 
         {/* ── Bottom Bar ── */}
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div className="flex flex-col gap-1.5">
+        <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div className="flex flex-col gap-2 max-w-2xl">
+            <div className="flex items-center gap-2">
+              <ShieldCheck size={14} className="text-[#E86F16] flex-shrink-0" />
+              <p
+                className="text-white/45 text-xs font-medium"
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                © {year} Trishabh Group. All Rights Reserved.
+              </p>
+            </div>
             <p
-              className="text-white/30 text-xs"
+              className="text-white/30 text-[11px] leading-relaxed"
               style={{ fontFamily: "var(--font-josefin)" }}
-            >
-              © {year} Trishabh Group. All Rights Reserved.
-            </p>
-            <p
-              className="text-white/20 text-[10px] leading-relaxed"
-              style={{ fontFamily: "var(--font-josefin)", maxWidth: "520px" }}
             >
               This project is registered under MahaRERA. Registration details are available on the website maharera.mahaonline.gov.in. The images shown are for representational purposes only.
             </p>
           </div>
-          <div className="flex items-center gap-5 flex-shrink-0">
-            {["Privacy Policy", "Terms of Use", "Disclaimer"].map((item) => (
-              <Link
-                key={item}
-                href="#"
-                className="text-white/25 hover:text-white/55 text-[10px] transition-colors duration-200 whitespace-nowrap"
-                style={{ fontFamily: "var(--font-josefin)" }}
-              >
-                {item}
-              </Link>
-            ))}
+
+          <div className="flex items-center gap-6 flex-wrap">
+            <div className="flex items-center gap-5">
+              {["Privacy Policy", "Terms of Use", "Disclaimer"].map((item) => (
+                <Link
+                  key={item}
+                  href="#"
+                  className="text-white/40 hover:text-white text-xs transition-colors duration-200 whitespace-nowrap"
+                  style={{ fontFamily: "var(--font-josefin)" }}
+                >
+                  {item}
+                </Link>
+              ))}
+            </div>
+
+            {/* Back to top button */}
+            <button
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 hover:border-[#E86F16] hover:bg-[#E86F16] text-white/60 hover:text-white text-xs transition-all duration-300"
+              style={{ fontFamily: "var(--font-josefin)" }}
+            >
+              <span>Back to Top</span>
+              <ArrowUp size={12} className="group-hover:-translate-y-0.5 transition-transform" />
+            </button>
           </div>
         </div>
       </div>
-
     </footer>
   );
 }

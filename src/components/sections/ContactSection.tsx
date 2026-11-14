@@ -5,11 +5,12 @@ import { motion, useInView } from "framer-motion";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { ArrowRight, Phone, Mail, MapPin } from "lucide-react";
+import { ArrowRight, Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { EASE_OUT_EXPO } from "@/lib/easing";
 
 const schema = z.object({
   name: z.string().min(2, "Please enter your full name"),
+  email: z.string().email("Please enter a valid email address"),
   phone: z.string().min(10, "Please enter a valid mobile number"),
   remarks: z.string().optional(),
 });
@@ -75,8 +76,8 @@ export default function ContactSection() {
                 letterSpacing: "-0.02em",
               }}
             >
-              Begin your<br />
-              <em style={{ fontStyle: "italic", color: "#E86F16" }}>journey home.</em>
+              Schedule a<br />
+              <em style={{ fontStyle: "normal", color: "#E86F16" }}>Site Visit.</em>
             </motion.h2>
 
             <motion.p
@@ -111,7 +112,7 @@ export default function ContactSection() {
                 </div>
                 <div className="flex items-center gap-3">
                   <Mail size={16} className="text-[#E86F16] shrink-0" />
-                  <span className="text-[#3F3F46] font-josefin text-sm">sales@trishabh.com</span>
+                  <span className="text-[#3F3F46] font-josefin text-sm">info@trishabh.com</span>
                 </div>
               </div>
             </motion.div>
@@ -138,105 +139,168 @@ export default function ContactSection() {
             </motion.div>
           </div>
 
-          {/* Right — form */}
+          {/* Right — form (Double-Bezel Architecture) */}
           <motion.div
             initial={{ opacity: 0, y: 32 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.9, delay: 0.15, ease: EASE_OUT_EXPO }}
-            className="bg-white rounded-3xl p-8 lg:p-12 shadow-[0_8px_40px_rgb(0,0,0,0.06)] border border-[#E7E2D9]/50"
+            className="bg-[#FAF9F7] rounded-[2.5rem] p-3 sm:p-4 border border-[#E7E2D9] shadow-[0_20px_50px_-15px_rgba(22,22,22,0.08)]"
           >
-            {isSubmitSuccessful ? (
-              <div className="h-full flex flex-col items-center justify-center py-20 text-center space-y-5">
-                <div className="w-14 h-14 rounded-full border border-[#E86F16] flex items-center justify-center">
-                  <span className="text-[#E86F16] text-xl">✓</span>
-                </div>
-                <h3
-                  className="text-[#161616]"
-                  style={{ fontFamily: "var(--font-cinzel)", fontSize: "1.75rem", fontWeight: 400 }}
-                >
-                  Thank You
-                </h3>
-                <p
-                  className="text-[#3F3F46]/60"
-                  style={{ fontFamily: "var(--font-josefin)", fontSize: "0.875rem" }}
-                >
-                  Our team will reach out within 24 hours.
-                </p>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6">
-                
-                <h3 className="text-[#161616] text-2xl font-light mb-2" style={{ fontFamily: "var(--font-cinzel)" }}>
-                  Schedule a Site Visit
-                </h3>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div className="space-y-2">
-                    <input
-                      {...register("name")}
-                      className={inputCls}
-                      placeholder="Your full name"
-                      style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
-                    />
-                    {errors.name && (
-                      <p className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.75rem" }}>
-                        {errors.name.message}
-                      </p>
-                    )}
+            <div className="bg-white rounded-[2rem] p-7 sm:p-10 border border-[#E7E2D9]/60 shadow-sm h-full flex flex-col justify-between">
+              {isSubmitSuccessful ? (
+                <div className="h-full flex flex-col items-center justify-center py-20 text-center space-y-5">
+                  <div className="w-16 h-16 rounded-full bg-[#E86F16]/10 border border-[#E86F16]/30 flex items-center justify-center">
+                    <span className="text-[#E86F16] text-2xl font-semibold">✓</span>
                   </div>
-                  
-                  <div className="space-y-2 col-span-1 sm:col-span-2">
-                    <input
-                      {...register("phone")}
-                      type="tel"
-                      className={inputCls}
-                      placeholder="Mobile number"
-                      style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
-                    />
-                    {errors.phone && (
-                      <p className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.75rem" }}>
-                        {errors.phone.message}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <textarea
-                    {...register("remarks")}
-                    rows={4}
-                    className={`${inputCls} resize-none`}
-                    placeholder="Remarks (optional)"
-                    style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
-                  />
-                </div>
-                
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full inline-flex items-center justify-center gap-2.5 bg-[#E86F16] text-white rounded-xl py-4 hover:bg-[#D4610F] transition-all duration-300 disabled:opacity-60"
-                    style={{
-                      fontFamily: "var(--font-josefin)",
-                      fontSize: "0.75rem",
-                      letterSpacing: "0.15em",
-                      textTransform: "uppercase",
-                      fontWeight: 500,
-                      boxShadow: "0 4px 24px -4px rgba(232,111,22,0.4)",
-                    }}
+                  <h3
+                    className="text-[#161616]"
+                    style={{ fontFamily: "var(--font-cinzel)", fontSize: "2rem", fontWeight: 400 }}
                   >
-                    {isSubmitting ? (
-                      <span className="animate-pulse">Sending...</span>
-                    ) : (
-                      <>Submit Enquiry <ArrowRight size={14} /></>
-                    )}
-                  </button>
-                  <p className="text-[#3F3F46]/40 text-center mt-4" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.6875rem" }}>
-                    Your data is completely private and secure.
+                    Thank You
+                  </h3>
+                  <p
+                    className="text-[#3F3F46]/70 max-w-xs"
+                    style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
+                  >
+                    Your request has been received. Our senior relationship manager will connect with you within 24 hours.
                   </p>
                 </div>
-              </form>
-            )}
+              ) : (
+                <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-5">
+                  <div>
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className="w-2 h-2 rounded-full bg-[#E86F16]" />
+                      <span
+                        className="text-[#E86F16] text-[10px] tracking-[0.2em] uppercase font-semibold"
+                        style={{ fontFamily: "var(--font-josefin)" }}
+                      >
+                        Priority Booking
+                      </span>
+                    </div>
+                    <h3
+                      className="text-[#161616] text-2xl sm:text-3xl font-medium tracking-tight"
+                      style={{ fontFamily: "var(--font-cinzel)" }}
+                    >
+                      Request a Consultation
+                    </h3>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                    {/* Full Name */}
+                    <div className="space-y-1.5">
+                      <label
+                        className="block text-[11px] uppercase tracking-wider text-[#3F3F46]/70 font-semibold"
+                        style={{ fontFamily: "var(--font-josefin)" }}
+                      >
+                        Full Name *
+                      </label>
+                      <input
+                        {...register("name")}
+                        className={inputCls}
+                        placeholder="e.g. Rahul Sharma"
+                        style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
+                      />
+                      {errors.name && (
+                        <p className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.75rem" }}>
+                          {errors.name.message}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Email */}
+                    <div className="space-y-1.5">
+                      <label
+                        className="block text-[11px] uppercase tracking-wider text-[#3F3F46]/70 font-semibold"
+                        style={{ fontFamily: "var(--font-josefin)" }}
+                      >
+                        Email Address *
+                      </label>
+                      <input
+                        {...register("email")}
+                        type="email"
+                        className={inputCls}
+                        placeholder="rahul@example.com"
+                        style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
+                      />
+                      {errors.email && (
+                        <p className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.75rem" }}>
+                          {errors.email.message}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Mobile Phone */}
+                    <div className="space-y-1.5 sm:col-span-2">
+                      <label
+                        className="block text-[11px] uppercase tracking-wider text-[#3F3F46]/70 font-semibold"
+                        style={{ fontFamily: "var(--font-josefin)" }}
+                      >
+                        Mobile Number *
+                      </label>
+                      <input
+                        {...register("phone")}
+                        type="tel"
+                        className={inputCls}
+                        placeholder="+91 98765 43210"
+                        style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
+                      />
+                      {errors.phone && (
+                        <p className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.75rem" }}>
+                          {errors.phone.message}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Remarks */}
+                    <div className="space-y-1.5 sm:col-span-2">
+                      <label
+                        className="block text-[11px] uppercase tracking-wider text-[#3F3F46]/70 font-semibold"
+                        style={{ fontFamily: "var(--font-josefin)" }}
+                      >
+                        Preferred Configuration / Remarks (Optional)
+                      </label>
+                      <textarea
+                        {...register("remarks")}
+                        rows={3}
+                        className={`${inputCls} resize-none`}
+                        placeholder="e.g. Interested in Trishabh Miraya 2 BHK or Jodi Options..."
+                        style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-3">
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="group w-full inline-flex items-center justify-between bg-[#E86F16] hover:bg-[#D4610F] text-white rounded-full px-8 py-4 transition-all duration-300 shadow-[0_8px_20px_-4px_rgba(232,111,22,0.35)] hover:shadow-[0_12px_28px_-4px_rgba(232,111,22,0.45)] hover:-translate-y-0.5 active:scale-[0.99] disabled:opacity-60"
+                      style={{
+                        fontFamily: "var(--font-josefin)",
+                        fontSize: "0.75rem",
+                        letterSpacing: "0.16em",
+                        textTransform: "uppercase",
+                        fontWeight: 600,
+                      }}
+                    >
+                      {isSubmitting ? (
+                        <span className="animate-pulse mx-auto">Sending Request...</span>
+                      ) : (
+                        <>
+                          <span>Submit Request</span>
+                          <span className="w-8 h-8 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-colors">
+                            <ArrowRight size={14} className="group-hover:translate-x-0.5 transition-transform" />
+                          </span>
+                        </>
+                      )}
+                    </button>
+                    <div className="flex items-center justify-center gap-2 mt-4 text-[#3F3F46]/50 text-[11px]" style={{ fontFamily: "var(--font-josefin)" }}>
+                      <ShieldCheck size={14} className="text-[#E86F16]" />
+                      <span>100% Confidential · Direct Developer Priority Response</span>
+                    </div>
+                  </div>
+                </form>
+              )}
+            </div>
           </motion.div>
         </div>
       </div>

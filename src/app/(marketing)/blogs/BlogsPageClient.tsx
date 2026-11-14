@@ -51,7 +51,7 @@ export default function BlogsPageClient({ posts }: { posts: Post[] }) {
               letterSpacing: "-0.02em",
             }}
           >
-            Stories of <em style={{ fontStyle: "italic", color: "#E86F16" }}>Excellence.</em>
+            Stories of <em style={{ fontStyle: "normal", color: "#E86F16" }}>Excellence.</em>
           </motion.h1>
         </div>
 

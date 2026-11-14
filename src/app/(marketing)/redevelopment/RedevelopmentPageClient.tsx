@@ -56,7 +56,7 @@ export default function RedevelopmentPageClient() {
               letterSpacing: "-0.02em",
             }}
           >
-            Redeveloping <em style={{ fontStyle: "italic", color: "#E86F16" }}>Legacies</em>
+            Redeveloping <em style={{ fontStyle: "normal", color: "#E86F16" }}>Legacies</em>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}

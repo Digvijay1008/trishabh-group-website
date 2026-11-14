@@ -11,7 +11,7 @@ const projects = [
     name: "Trishabh Miraya",
     slug: "trishabh-miraya",
     location: "Chembur, Mumbai",
-    type: "2 BHK & Jodi Options (4 & 5 BHK)",
+    type: "2 & 4 BHK Luxury Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
     area: "2.1 Acres",
@@ -26,7 +26,7 @@ const projects = [
     name: "Trishabh Aura",
     slug: "trishabh-aura",
     location: "Chembur, Mumbai",
-    type: "2 & 2.5 BHK Golf-View Residences",
+    type: "2 BHK with Balcony & 2.5 BHK Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
     area: "Premium",
@@ -243,7 +243,7 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
                 letterSpacing: "-0.02em",
               }}
             >
-              A curated collection<br />of <em style={{ fontStyle: "italic", color: "#E86F16" }}>masterpieces.</em>
+              A curated collection<br />of <em style={{ fontStyle: "normal", color: "#E86F16" }}>masterpieces.</em>
             </motion.h1>
           </div>
           
@@ -368,23 +368,22 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
                           </div>
                         </div>
                         
-                        <div className="grid grid-cols-2 gap-8 pt-6 border-t border-[#E7E2D9]">
+                        <div className="pt-6 border-t border-[#E7E2D9] flex items-center justify-between">
                           <div>
-                            <div className="text-[#3F3F46]/40 mb-2" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
+                            <div className="text-[#3F3F46]/40 mb-1.5" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
                               Residences
                             </div>
-                            <div className="text-[#161616]" style={{ fontFamily: "var(--font-josefin)", fontSize: "1rem" }}>
+                            <div className="text-[#161616] font-medium" style={{ fontFamily: "var(--font-josefin)", fontSize: "1.0625rem" }}>
                               {project.configurations || project.type || project.shortDescription}
                             </div>
                           </div>
-                          <div>
-                            <div className="text-[#3F3F46]/40 mb-2" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>
-                              Starting Price
-                            </div>
-                            <div className="text-[#E86F16]" style={{ fontFamily: "var(--font-josefin)", fontSize: "1rem", fontWeight: 500 }}>
-                              {project.price || "Price on Request"}
-                            </div>
-                          </div>
+                          <span
+                            className="inline-flex items-center gap-1.5 text-[#E86F16] text-xs uppercase tracking-widest font-semibold group-hover:translate-x-1 transition-transform"
+                            style={{ fontFamily: "var(--font-josefin)" }}
+                          >
+                            <span>Explore</span>
+                            <ArrowRight size={14} />
+                          </span>
                         </div>
                       </div>
                     </div>
