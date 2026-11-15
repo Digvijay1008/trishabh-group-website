@@ -143,19 +143,13 @@ export default function ProjectCards() {
                   <p className="font-sans text-[#3F3F46]/60 text-[12px] mt-1">{project.type}</p>
                 </div>
 
-                {/* Key specs */}
-                <div className="grid grid-cols-3 gap-3 py-4 border-y border-[#E7E2D9]">
-                  {[
-                    { val: project.area, lbl: "Area" },
-                    { val: project.units, lbl: "Units" },
-                    { val: project.completion, lbl: "Completion" },
-                  ].map(({ val, lbl }) => (
-                    <div key={lbl}>
-                      <div className="font-sans text-[#161616] text-[13px] font-medium">{val}</div>
-                      <div className="text-[9px] tracking-[0.1em] text-[#3F3F46]/40 uppercase mt-0.5">{lbl}</div>
-                    </div>
-                  ))}
-                </div>
+                {/* Completion Date Only */}
+                {project.completion && (
+                  <div className="flex items-center justify-between py-3 border-y border-[#E7E2D9]">
+                    <div className="text-[10px] tracking-[0.12em] text-[#3F3F46]/50 uppercase font-medium">Completion</div>
+                    <div className="font-sans text-[#161616] text-[13px] font-semibold">{project.completion}</div>
+                  </div>
+                )}
 
                 {/* Price + CTA */}
                 <div className="flex items-end justify-between">

@@ -261,36 +261,21 @@ function ProjectCard({
             {project.configurations || project.type || project.shortDescription}
           </p>
 
-          {/* Specs */}
-          {!isSanity && (
-            <div
-              className="grid grid-cols-3 gap-3 py-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 px-3 rounded-xl"
-            >
-              {[
-                { val: project.area, lbl: "Land Area" },
-                { val: project.units, lbl: "Homes" },
-                { val: project.completion, lbl: "Completion" },
-              ].map(({ val, lbl }) => (
-                <div key={lbl}>
-                  <div
-                    className="text-[#161616] font-semibold"
-                    style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem" }}
-                  >
-                    {val}
-                  </div>
-                  <div
-                    className="text-[#3F3F46]/50 mt-0.5"
-                    style={{
-                      fontFamily: "var(--font-inter)",
-                      fontSize: "0.5625rem",
-                      letterSpacing: "0.1em",
-                      textTransform: "uppercase",
-                    }}
-                  >
-                    {lbl}
-                  </div>
-                </div>
-              ))}
+          {/* Completion Date Only */}
+          {project.completion && (
+            <div className="flex items-center justify-between py-2.5 px-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
+              <span
+                className="text-[#3F3F46]/50 text-[0.625rem] tracking-[0.14em] uppercase font-medium"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                Completion
+              </span>
+              <span
+                className="text-[#161616] font-semibold text-[0.8125rem]"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {project.completion}
+              </span>
             </div>
           )}
 
@@ -419,7 +404,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
         <div className="flex flex-col lg:flex-row gap-6 lg:flex-shrink-0 pb-8 lg:pb-0 pr-[10vw]">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {displayProjects.map((project: any, i) => (
-            <div key={project.title || project.name} className="w-full lg:w-[420px] xl:w-[480px]">
+            <div key={`${project.slug || project.title || project.name}-${i}`} className="w-full lg:w-[420px] xl:w-[480px]">
               <ProjectCard project={project} index={i} inView={inView} isSanity={isSanity} />
             </div>
           ))}

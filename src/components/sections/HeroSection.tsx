@@ -80,15 +80,14 @@ export default function HeroSection() {
             className="text-white text-left font-normal"
             style={{
               fontFamily: "var(--font-cinzel)",
-              fontSize: "clamp(2.5rem, 5.2vw, 4.5rem)",
-              lineHeight: 1.06,
+              fontSize: "clamp(2.35rem, 4.8vw, 4.25rem)",
+              lineHeight: 1.08,
               letterSpacing: "-0.02em",
               fontStyle: "normal",
             }}
           >
-            Building<br />
-            Mumbai&apos;s<br />
-            <span style={{ color: "#E86F16", fontStyle: "normal" }}>Landmarks.</span>
+            Spaces That Inspire.<br />
+            <span style={{ color: "#E86F16", fontStyle: "normal" }}>Quality That Lasts.</span>
           </motion.h1>
 
           {/* Narrative Body */}
@@ -101,8 +100,7 @@ export default function HeroSection() {
               fontStyle: "normal",
             }}
           >
-            25+ years of unyielding trust and precision engineering — crafting
-            exclusive lifestyles and legacies that stand for generations.
+            25+ years of thoughtful development, uncompromising craftsmanship and a belief that the finest spaces are built to stand the test of time.
           </motion.p>
 
           {/* CTAs */}

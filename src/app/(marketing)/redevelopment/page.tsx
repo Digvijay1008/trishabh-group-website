@@ -104,11 +104,41 @@ export default function RedevelopmentPage() {
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 1, delay: 0.2, ease: EASE_OUT_EXPO }}
             >
-              <div className="aspect-[4/5] relative rounded-[2rem] overflow-hidden mt-12">
-                 <Image src="/images/elevations/tulsi-classic.jpg" alt="Classic Architecture" fill className="object-cover" />
+              <div className="aspect-[4/5] relative rounded-[2rem] overflow-hidden mt-12 shadow-2xl bg-[#161616]/5">
+                 <Image 
+                   src="/images/about/legacy-architecture-golden.jpg" 
+                   alt="Modern Architectural Redevelopment" 
+                   fill 
+                   sizes="(max-width: 1024px) 50vw, 360px"
+                   className="object-cover hover:scale-105 transition-transform duration-700 ease-out" 
+                 />
+                 <div className="absolute inset-0 shadow-[inset_0_0_60px_rgba(22,22,22,0.15)] pointer-events-none" />
+                 <div className="absolute bottom-4 left-4 right-4 pointer-events-none z-10">
+                   <span 
+                     className="inline-block px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white/95 text-[0.625rem] uppercase tracking-wider border border-white/10"
+                     style={{ fontFamily: "var(--font-josefin)" }}
+                   >
+                     Modern Facade &bull; Transformed
+                   </span>
+                 </div>
               </div>
-              <div className="aspect-[4/5] relative rounded-[2rem] overflow-hidden mb-12">
-                 <Image src="/images/elevations/trishabh-signet.jpg" alt="Modern Architecture" fill className="object-cover" />
+              <div className="aspect-[4/5] relative rounded-[2rem] overflow-hidden mb-12 shadow-2xl bg-[#161616]/5">
+                 <Image 
+                   src="/images/about/luxury-grand-lobby.jpg" 
+                   alt="Luxury Lifestyle & Grand Lobby" 
+                   fill 
+                   sizes="(max-width: 1024px) 50vw, 360px"
+                   className="object-cover hover:scale-105 transition-transform duration-700 ease-out" 
+                 />
+                 <div className="absolute inset-0 shadow-[inset_0_0_60px_rgba(22,22,22,0.15)] pointer-events-none" />
+                 <div className="absolute bottom-4 left-4 right-4 pointer-events-none z-10">
+                   <span 
+                     className="inline-block px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white/95 text-[0.625rem] uppercase tracking-wider border border-white/10"
+                     style={{ fontFamily: "var(--font-josefin)" }}
+                   >
+                     Grand Double-Height Lobby
+                   </span>
+                 </div>
               </div>
             </motion.div>
           </div>

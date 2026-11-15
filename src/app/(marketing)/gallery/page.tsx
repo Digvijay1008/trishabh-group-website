@@ -35,6 +35,8 @@ const galleryImages: GalleryItem[] = [
   { id: 11, src: "/images/3.jpg", title: "Spa & Wellness Bath", category: "Interiors", span: "md:col-span-1 md:row-span-1 min-h-[220px]" },
   { id: 12, src: "/images/elevations/tulsi-majestic.jpg", title: "Tulsi Majestic", category: "Completed", span: "md:col-span-1 md:row-span-1 min-h-[220px]" },
   { id: 13, src: "/images/BLDG A B C-01.jpg", title: "Trishabh Campus Enclave", category: "Completed", span: "md:col-span-2 md:row-span-1 min-h-[220px]" },
+  { id: 14, src: "/images/elevations/trishabh-sagar.png", title: "Trishabh Sagar", category: "Completed", span: "md:col-span-1 md:row-span-1 min-h-[220px]" },
+  { id: 15, src: "/images/elevations/metro-hotel.jpg", title: "Metro Hotel", category: "Completed", span: "md:col-span-1 md:row-span-1 min-h-[220px]" },
 ];
 
 const categories = ["All", "Landmarks", "Interiors", "Completed"] as const;

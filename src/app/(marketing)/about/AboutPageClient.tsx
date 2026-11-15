@@ -3,7 +3,6 @@
 import { motion } from "framer-motion";
 import { EASE_OUT_EXPO } from "@/lib/easing";
 import MetricsSection from "@/components/sections/MetricsSection";
-import Image from "next/image";
 
 export default function AboutPageClient() {
   return (
@@ -33,27 +32,28 @@ export default function AboutPageClient() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.08, ease: EASE_OUT_EXPO }}
                 className="text-[#161616] mb-8"
-                style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(2.5rem, 4vw, 4rem)", fontWeight: 400, lineHeight: 1.1 }}
+                style={{ fontFamily: "var(--font-cinzel)", fontSize: "clamp(2.4rem, 3.8vw, 3.8rem)", fontWeight: 400, lineHeight: 1.15, letterSpacing: "-0.01em" }}
               >
-                A Legacy That Defines Sign of Experience & <em style={{ fontStyle: "normal", color: "#E86F16" }}>Tradition of Trust.</em>
+                &ldquo;Quality is not an act, <span style={{ color: "#E86F16" }}>it is a habit.&rdquo;</span>
               </motion.h1>
 
               <motion.div
                 initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.16, ease: EASE_OUT_EXPO }}
-                className="border-l-2 border-[#E86F16]/30 pl-6 mb-8"
+                className="border-l-2 border-[#E86F16] pl-6 mb-8"
               >
                 <p
-                  className="text-[#3F3F46] leading-relaxed mb-6 font-serif text-lg md:text-xl"
+                  className="text-[#3F3F46] leading-relaxed max-w-lg italic font-serif text-lg md:text-xl"
+                  style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.35rem" }}
                 >
-                  &quot;Quality is not an act, it is a habit.&quot; This philosophy has been the cornerstone of our journey...
+                  &ldquo;When a family runs a business, it becomes a legacy, and that legacy lives on in every home we create.&rdquo;
                 </p>
                 <p
-                  className="text-[#3F3F46] leading-relaxed max-w-lg italic"
-                  style={{ fontFamily: "var(--font-cormorant)", fontSize: "1.5rem" }}
+                  className="text-[#3F3F46]/50 text-xs uppercase tracking-widest mt-2"
+                  style={{ fontFamily: "var(--font-josefin)" }}
                 >
-                  &quot;When a family runs a business, it becomes a legacy, and that legacy lives on in every home we create&quot;
+                  The Trishabh Philosophy &bull; Since 1999
                 </p>
               </motion.div>
 
@@ -72,15 +72,34 @@ export default function AboutPageClient() {
               initial={{ opacity: 0, scale: 0.95 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, delay: 0.2, ease: EASE_OUT_EXPO }}
-              className="lg:col-span-5 relative h-[500px] w-full rounded-[2rem] overflow-hidden shadow-2xl"
+              className="lg:col-span-5 flex justify-center lg:justify-end"
             >
-              <Image 
-                src="/images/elevations/trishabh-miraya.jpg" 
-                alt="Trishabh Group Legacy" 
-                fill 
-                className="object-cover"
-              />
-              <div className="absolute inset-0 shadow-[inset_0_0_100px_rgba(22,22,22,0.3)] pointer-events-none" />
+              <div className="relative w-full max-w-[340px] sm:max-w-[360px] aspect-[9/16] rounded-[2rem] overflow-hidden shadow-2xl bg-[#161616]">
+                <video
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  poster="/images/elevations/trishabh-miraya.jpg"
+                  className="w-full h-full object-cover object-top"
+                >
+                  <source src="/videos/miraya-construction.mp4" type="video/mp4" />
+                  <img 
+                    src="/videos/miraya-construction.gif" 
+                    alt="Trishabh Miraya Construction Timelapse"
+                    className="w-full h-full object-cover object-top" 
+                  />
+                </video>
+                <div className="absolute inset-0 shadow-[inset_0_0_50px_rgba(22,22,22,0.25)] pointer-events-none" />
+                <div className="absolute bottom-4 left-4 right-4 text-center pointer-events-none z-10">
+                  <span 
+                    className="inline-block px-3.5 py-1.5 rounded-full bg-black/45 backdrop-blur-md text-white/90 text-[0.625rem] uppercase tracking-widest border border-white/10"
+                    style={{ fontFamily: "var(--font-josefin)" }}
+                  >
+                    Trishabh Miraya &bull; The Making of a Landmark
+                  </span>
+                </div>
+              </div>
             </motion.div>
           </div>
         </div>
