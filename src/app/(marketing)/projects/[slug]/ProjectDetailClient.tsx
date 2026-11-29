@@ -12,18 +12,20 @@ import { notFound } from "next/navigation";
 const projectsData = {
   "trishabh-miraya": {
     name: "Trishabh Miraya",
-    location: "Chembur, Mumbai",
+    location: "15th Road, Chembur, Mumbai",
     type: "2 & 4 BHK Luxury Residences",
     configurations: "2 BHK & 4 BHK Custom Jodi Residences",
     price: "Price on Request",
     status: "Ongoing",
-    area: "2.1 Acres",
+    area: "14 Floors • Chembur's First PT-Slab Project",
     units: "120",
+    promisedDate: "Dec 2026",
     completion: "Dec 2026",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
     highlight: "#C8A870",
     image: "/images/elevations/trishabh-miraya.jpg",
+    bannerImage: "/images/banners/trishabh Miraya webpage banner image.png",
     vision: "Designed for the modern connoisseur, Miraya stands as an architectural landmark in Chembur. It seamlessly balances biophilic design principles with refined, uncompromising quality. Offering expansive 2 BHK residences and bespoke Jodi options for lavish 4 BHK custom layouts.",
     amenities: ["Infinity Edge Pool", "Private Cinema", "Sky Lounge", "State-of-the-art Gym", "Zen Garden"],
     dedicatedWebsite: "https://trishabhmiraya.com/",
@@ -38,16 +40,20 @@ const projectsData = {
     name: "Trishabh Aura",
     location: "Chembur, Mumbai",
     type: "2 BHK with Balcony & 2.5 BHK Residences",
-    configurations: "2 BHK with Balcony & 2.5 BHK Residences",
+    configurations: "2 & 2.5 BHK Residences",
     price: "Price on Request",
-    status: "Ongoing",
-    area: "8 Floors",
+    status: "Completed",
+    statusDetailed: "Completed (O.C. Received)",
+    area: "Residential, 8 Floors, Golf View",
     units: "Exclusive",
-    completion: "Dec 2026",
+    promisedDate: "31st Mar 2026",
+    ocDate: "30th Dec 2025",
+    completion: "30th Dec 2025",
     bgBase: "#E5E7E6",
     towerColor: "#758079",
     highlight: "#98A8A0",
     image: "/images/elevations/trishabh-aura.jpg",
+    bannerImage: "/images/banners/trishabh Aura webpage banner image.png",
     vision: "A luxury GOLF-VIEW tower offering for just a selected few with lavish 2 and 2.5 bedroom residences that serve as the perfect extension of your personality.",
     amenities: ["Golf View", "Premium Residences", "Advanced Security", "Private Lobby"],
   },
@@ -57,13 +63,17 @@ const projectsData = {
     type: "2, 2.5 & 3 BHK Premium Residences",
     price: "Price on Request",
     status: "Completed",
-    area: "Basement + 14 Floors",
+    statusDetailed: "Completed (O.C. Received)",
+    area: "Residential, Basement + 14 Floors, Golf View",
     units: "Towers Riviera & Cypress",
-    completion: "Completed",
+    promisedDate: "30th Dec 2022 (Cypress) | 30th Dec 2025 (Riviera)",
+    ocDate: "21st Oct 2022 (Cypress) | 29th Nov 2024 (Riviera)",
+    completion: "29th Nov 2024",
     bgBase: "#E8E2D8",
     towerColor: "#7A6B5B",
     highlight: "#B89860",
     image: "/images/elevations/trishabh-greens.jpg",
+    bannerImage: "/images/banners/trishabh greens webpage banner image.png",
     vision: [
       "Discover a living experience defined by expansive space and privacy, surrounded by deep, mature greenery that brings a rare sense of quiet to everyday life.",
       "This is not a distant retreat, but a private enclave positioned right in the active center of Chembur, offering absolute tranquility without compromising on connectivity.",
@@ -87,9 +97,12 @@ const projectsData = {
     type: "1 BHK Premium Residences",
     price: "Price on Request",
     status: "Completed",
-    area: "Basement + 14 Floors",
+    statusDetailed: "Completed (O.C. Received)",
+    area: "Residential, Basement + 14 Floors, Golf View",
     units: "Wing A (1 BHK Tower)",
-    completion: "Completed",
+    promisedDate: "30th Dec 2025",
+    ocDate: "29th Nov 2024",
+    completion: "29th Nov 2024",
     bgBase: "#DFE5E8",
     towerColor: "#6A7B8C",
     highlight: "#8BA4B8",
@@ -130,14 +143,17 @@ const projectsData = {
     type: "3 & 4 BHK Apartments",
     price: "Price on Request",
     status: "Completed",
-    statusDetailed: "O.C. Received",
-    area: "12 Floors",
+    statusDetailed: "Completed (O.C. Received)",
+    area: "Residential, 13 Floors",
     units: "Exclusive",
-    completion: "Completed",
+    promisedDate: "31st Dec 2019",
+    ocDate: "16th Mar 2019",
+    completion: "16th Mar 2019",
     bgBase: "#DFE3E0",
     towerColor: "#6B7A75",
     highlight: "#98B8AC",
     image: "/images/elevations/trishabh-signet.jpg",
+    bannerImage: "/images/banners/Trishabh Signet Webpage banner.png",
     vision: "Trishabh Signet a stand-alone luxury tower, located in heart of Chembur, on D.K. Sandu Marg. A luxurious offering for just a selected few with Lavish 3 & 4 Bedroom Residences that serve as the perfect extension of your personality. Location that ensures your travelling time stays at a minimum and your peace of mind is not compromised by the demands of life. Well-connected with Sion-Trombay Road and Eastern Express Highway, just minutes away from Eastern Freeway and Chembur-Santacruz Link Road and walking distance to Jain Mandir, Zen Multi-Specialty Hospital and Joy Hospital.",
     amenities: ["Luxury Residences", "Premium Location", "Advanced Security"],
     siteAddress: "Trishabh Signet, Plot no. 414 A, D. K. Sandu Marg, Off. Sion-Trombay Road, Near Sandu Garden, Chembur (E), Mum - 71",
@@ -162,6 +178,7 @@ const projectsData = {
     towerColor: "#8A7D70",
     highlight: "#C2A888",
     image: "/images/elevations/tulsi-pride.jpg",
+    bannerImage: "/images/banners/Tulsi Pride webpage banner image.png",
     vision: "A stilt + 14 stories, comprising of sprawling 3 BHK with a layout of one flat per floor that compliments your need for privacy, exclusivity and style.",
     amenities: ["Private Floor Layout", "Exclusivity", "Premium Location"],
   },
@@ -178,6 +195,7 @@ const projectsData = {
     towerColor: "#7A6B5B",
     highlight: "#B89860",
     image: "/images/elevations/prabhat.jpg",
+    bannerImage: "/images/banners/Prabhat Webpage banner.png",
     vision: "A 7-storey residential cum commercial building with a well-planned layout offering 2 & 3 BHK residences located in a prime location, Off Sion-Trombay road, Chembur (E).",
     amenities: ["Prime Location", "Commercial Spaces", "Well-Planned Layout"],
   },
@@ -231,44 +249,46 @@ const projectsData = {
   },
   "trishabh-sagar": {
     name: "Trishabh Sagar",
-    location: "Chembur, Mumbai",
+    location: "Palm Beach Rd., Vashi",
     type: "Premium Residences",
     price: "Price on Request",
     status: "Completed",
-    area: "7 Floors",
-    units: "Exclusive",
+    area: "Residential, Stilt + 27 Floors, 4 Wings, 2 Acres",
+    units: "4 Wings",
     completion: "Completed",
     bgBase: "#E6E4DF",
     towerColor: "#7C756B",
     highlight: "#B49E7C",
     image: "/images/elevations/trishabh-sagar.png",
+    bannerImage: "/images/banners/Trishabh Sagar Webpage banner.png",
     vision: "Trishabh Sagar stands as an exemplar of thoughtful architecture and solid construction in Chembur. Crafted for families seeking understated luxury, spacious cross-ventilated homes, and lasting construction excellence.",
     amenities: ["Prime Chembur Location", "Grand Entrance Lobby", "High Speed Elevators", "24/7 Security"],
   },
   "tulsi-sagar": {
     name: "Trishabh Sagar",
-    location: "Chembur, Mumbai",
+    location: "Palm Beach Rd., Vashi",
     type: "Premium Residences",
     price: "Price on Request",
     status: "Completed",
-    area: "7 Floors",
-    units: "Exclusive",
+    area: "Residential, Stilt + 27 Floors, 4 Wings, 2 Acres",
+    units: "4 Wings",
     completion: "Completed",
     bgBase: "#E6E4DF",
     towerColor: "#7C756B",
     highlight: "#B49E7C",
     image: "/images/elevations/trishabh-sagar.png",
+    bannerImage: "/images/banners/Trishabh Sagar Webpage banner.png",
     vision: "Trishabh Sagar stands as an exemplar of thoughtful architecture and solid construction in Chembur. Crafted for families seeking understated luxury, spacious cross-ventilated homes, and lasting construction excellence.",
     amenities: ["Prime Chembur Location", "Grand Entrance Lobby", "High Speed Elevators", "24/7 Security"],
   },
   "metro-hotel": {
     name: "Metro Hotel",
-    location: "Mumbai",
+    location: "Shreenathji, Rajasthan",
     type: "Boutique Hospitality Landmark",
     price: "Price on Request",
     status: "Completed",
-    area: "Hospitality Landmark",
-    units: "Suites & Banquets",
+    area: "Hospitality, G + 5",
+    units: "32 Rooms",
     completion: "Completed",
     bgBase: "#E2DFD8",
     towerColor: "#8C7A68",
@@ -317,9 +337,9 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
   return (
     <div className="bg-white min-h-[100dvh]">
       {/* Immersive Hero */}
-      <div className="relative h-[80vh] min-h-[600px] w-full flex items-end pb-16 md:pb-24" style={{ background: project.bgBase || "#EDE9E2" }}>
-        {project.image ? (
-          <Image src={project.image} alt={project.name} fill className="object-cover" priority sizes="100vw" />
+      <div className="relative h-[70vh] min-h-[500px] max-h-[820px] w-full flex items-end pb-14 md:pb-20" style={{ background: project.bgBase || "#EDE9E2" }}>
+        {(project.bannerImage || project.image) ? (
+          <Image src={project.bannerImage || project.image} alt={project.name} fill className="object-cover object-center" priority sizes="100vw" />
         ) : (
           <div className="absolute inset-0 opacity-20 flex items-center justify-center">
               <svg width="80%" height="80%" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -555,32 +575,33 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
             </motion.div>
 
             <motion.div 
-              className="lg:col-span-4 lg:col-start-9 lg:sticky lg:top-32"
+              className="lg:col-span-5 space-y-8"
               initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 0.2, ease: EASE_OUT_EXPO }}
             >
-              <div className="bg-[#FAF9F7] border border-[#E7E2D9] p-6 sm:p-10">
-                <h3 className="text-[#161616] mb-8 pb-6 border-b border-[#E7E2D9]" style={{ fontFamily: "var(--font-cinzel)", fontSize: "1.75rem" }}>
+              <div className="bg-[#FAF9F7] border border-[#E7E2D9] p-6 sm:p-8 lg:p-10 rounded-sm shadow-sm">
+                <h3 className="text-[#161616] mb-6 pb-5 border-b border-[#E7E2D9]" style={{ fontFamily: "var(--font-cinzel)", fontSize: "1.65rem" }}>
                   Project Details
                 </h3>
                 
-                <div className="space-y-6 mb-10">
+                <div className="space-y-5 mb-8">
                   {[
                     { label: "Site Address", value: project.siteAddress },
                     { label: "Configuration Available", value: project.configurations || project.type },
                     { label: "Current Status", value: project.statusDetailed || project.status },
                     { label: "Starting Price", value: project.price && project.price !== "Price on Request" ? project.price : null },
-                    { label: "Land Parcel", value: project.area },
+                    { label: "Project Scale", value: project.area },
                     { label: "Total Residences", value: project.units },
-                    { label: "Completion Date", value: project.completion !== "Completed" ? project.completion : null },
+                    { label: "Promised Date", value: project.promisedDate },
+                    { label: project.ocDate ? "OC / Completion Date" : "Completion Date", value: project.ocDate || (project.completion !== "Completed" ? project.completion : null) },
                     { label: "MahaRERA Number", value: project.maharera },
                   ].filter(stat => stat.value).map(stat => (
-                    <div key={stat.label}>
-                      <div className="text-[#3F3F46]/40 mb-1" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.1em", textTransform: "uppercase" }}>
+                    <div key={stat.label} className="pb-4 border-b border-[#E7E2D9]/60 last:border-b-0 last:pb-0">
+                      <div className="text-[#3F3F46]/50 mb-1" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.12em", textTransform: "uppercase" }}>
                         {stat.label}
                       </div>
-                      <div className="text-[#161616]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.875rem", fontWeight: 500, lineHeight: 1.5 }}>
+                      <div className="text-[#161616]" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem", fontWeight: 500, lineHeight: 1.5 }}>
                         {stat.value}
                       </div>
                     </div>
@@ -610,6 +631,26 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
                   )}
                 </div>
               </div>
+
+              {project.image && (
+                <div className="bg-[#FAF9F7] border border-[#E7E2D9] p-4 sm:p-5 rounded-sm shadow-sm">
+                  <div className="flex items-center gap-3 mb-4">
+                    <div className="w-6 h-px bg-[#E86F16]" />
+                    <span className="text-[#3F3F46]/60" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.18em", textTransform: "uppercase" }}>
+                      Elevation View
+                    </span>
+                  </div>
+                  <div className="relative aspect-[3/4] w-full overflow-hidden rounded-sm bg-white">
+                    <Image
+                      src={project.image}
+                      alt={`${project.name} Elevation`}
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 1024px) 100vw, 40vw"
+                    />
+                  </div>
+                </div>
+              )}
             </motion.div>
             
           </div>

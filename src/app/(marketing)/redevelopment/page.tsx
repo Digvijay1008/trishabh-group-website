@@ -10,29 +10,30 @@ export default function RedevelopmentPage() {
   return (
     <div className="bg-[#FAF9F7] min-h-[100dvh]">
       {/* Immersive Hero Section */}
-      <div className="relative h-[85vh] min-h-[600px] w-full flex items-end pb-16 md:pb-24 lg:pb-32 overflow-hidden bg-[#161616]">
+      <div className="relative min-h-[580px] h-[78vh] max-h-[820px] w-full flex items-end pt-36 pb-14 md:pb-20 lg:pb-24 overflow-hidden bg-[#161616]">
         <div className="absolute inset-0 z-0">
           <Image 
-            src="/images/elevations/trishabh-miraya.jpg" 
+            src="/images/banners/trishabh Miraya webpage banner image.png" 
             alt="Trishabh Redevelopment" 
             fill 
-            className="object-cover opacity-60" 
+            className="object-cover object-center opacity-75" 
             priority
             sizes="100vw"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/40 to-transparent z-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#161616] via-[#161616]/45 to-[#161616]/30 z-10" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#161616]/85 via-[#161616]/45 to-transparent z-10" />
         
         <div className="container-luxury relative z-20 w-full">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-            className="flex items-center gap-4 mb-6"
+            className="flex items-center gap-4 mb-5"
           >
             <div className="w-10 h-px bg-[#E86F16]" />
             <span
-              className="text-white/60"
+              className="text-white/70"
               style={{
                 fontFamily: "var(--font-josefin)",
                 fontSize: "0.625rem",
@@ -48,24 +49,25 @@ export default function RedevelopmentPage() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.08, ease: EASE_OUT_EXPO }}
-            className="text-white mb-6 max-w-4xl"
+            className="text-white mb-5 max-w-3xl"
             style={{
               fontFamily: "var(--font-cinzel)",
-              fontSize: "clamp(3rem, 6vw, 6rem)",
+              fontSize: "clamp(1.75rem, 3.2vw, 3.1rem)",
               fontWeight: 400,
-              lineHeight: 1.05,
-              letterSpacing: "-0.02em",
+              lineHeight: 1.2,
+              letterSpacing: "-0.01em",
             }}
           >
-            Reimagining Legacies.<br />
-            <em style={{ fontStyle: "normal", color: "#E86F16" }}>Redefining Lives.</em>
+            &ldquo;Redevelopment is not a transaction.<br />
+            It is a decision about{" "}
+            <em style={{ fontStyle: "normal", color: "#E86F16" }}>your home, your security and your future.&rdquo;</em>
           </motion.h1>
 
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.16, ease: EASE_OUT_EXPO }}
-            className="text-white/80 leading-relaxed max-w-2xl text-lg sm:text-xl"
+            className="text-white/80 leading-relaxed max-w-xl text-base sm:text-lg"
             style={{ fontFamily: "var(--font-josefin)" }}
           >
             Transforming aging societies into modern masterpieces, while preserving the soul and unity of your community.

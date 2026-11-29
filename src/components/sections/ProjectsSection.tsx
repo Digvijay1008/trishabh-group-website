@@ -15,12 +15,13 @@ const projects = [
   {
     name: "Trishabh Miraya",
     slug: "trishabh-miraya",
-    location: "Chembur, Mumbai",
+    location: "15th Road, Chembur, Mumbai",
     type: "2 & 4 BHK Luxury Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
-    area: "2.1 Acres",
+    area: "14 Floors • PT-Slab",
     units: "120",
+    promisedDate: "Dec 2026",
     completion: "Dec 2026",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
@@ -33,10 +34,11 @@ const projects = [
     location: "Chembur, Mumbai",
     type: "2 BHK with Balcony & 2.5 BHK Residences",
     price: "Price on Request",
-    status: "Ongoing" as const,
-    area: "8 Floors",
+    status: "Completed" as const,
+    area: "8 Floors • Golf View",
     units: "Exclusive",
-    completion: "Dec 2026",
+    promisedDate: "31st Mar 2026",
+    completion: "30th Dec 2025 (OC)",
     bgBase: "#E5E7E6",
     towerColor: "#758079",
     highlight: "#98A8A0",
@@ -261,21 +263,41 @@ function ProjectCard({
             {project.configurations || project.type || project.shortDescription}
           </p>
 
-          {/* Completion Date Only */}
-          {project.completion && (
-            <div className="flex items-center justify-between py-2.5 px-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
-              <span
-                className="text-[#3F3F46]/50 text-[0.625rem] tracking-[0.14em] uppercase font-medium"
-                style={{ fontFamily: "var(--font-inter)" }}
-              >
-                Completion
-              </span>
-              <span
-                className="text-[#161616] font-semibold text-[0.8125rem]"
-                style={{ fontFamily: "var(--font-inter)" }}
-              >
-                {project.completion}
-              </span>
+          {/* Promised & Completion / OC Dates */}
+          {(project.promisedDate || project.completion) && (
+            <div className="grid grid-cols-2 gap-3 py-2.5 px-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
+              {project.promisedDate && (
+                <div>
+                  <span
+                    className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    Promised Date
+                  </span>
+                  <span
+                    className="text-[#161616] font-semibold text-[0.8125rem]"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    {project.promisedDate}
+                  </span>
+                </div>
+              )}
+              {project.completion && (
+                <div className={project.promisedDate ? "text-right" : ""}>
+                  <span
+                    className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    {project.status === "Completed" ? "OC / Completion" : "Completion"}
+                  </span>
+                  <span
+                    className="text-[#E86F16] font-semibold text-[0.8125rem]"
+                    style={{ fontFamily: "var(--font-inter)" }}
+                  >
+                    {project.completion}
+                  </span>
+                </div>
+              )}
             </div>
           )}
 
@@ -338,7 +360,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
 
   return (
     <section ref={wrapRef} id="projects" className="bg-[#FAF9F7] border-t border-[#E7E2D9] overflow-hidden lg:h-[100dvh] flex items-center">
-      <div ref={trackRef} className="w-full py-16 lg:py-0 lg:flex lg:flex-nowrap lg:items-center px-6 md:px-12 lg:pl-16 xl:pl-24 will-change-transform" style={{ gap: "3rem" }}>
+      <div ref={trackRef} className="w-full pt-24 pb-12 lg:py-0 lg:flex lg:flex-nowrap lg:items-center px-6 md:px-12 lg:pl-16 xl:pl-24 will-change-transform" style={{ gap: "3rem" }}>
         {/* Header Block */}
         <div className="w-full lg:min-w-[400px] lg:w-[400px] flex-shrink-0 mb-10 lg:mb-0">
           <div>
@@ -400,14 +422,18 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
           </motion.div>
         </div>
 
-        {/* Cards Track */}
-        <div className="flex flex-col lg:flex-row gap-6 lg:flex-shrink-0 pb-8 lg:pb-0 pr-[10vw]">
+        {/* Cards Track — horizontal swipeable carousel on mobile, GSAP scroll track on desktop */}
+        <div className="flex flex-row overflow-x-auto lg:overflow-visible snap-x snap-mandatory lg:snap-none gap-5 lg:gap-6 lg:flex-shrink-0 pb-4 lg:pb-0 -mx-6 px-6 md:-mx-12 md:px-12 lg:mx-0 lg:px-0 lg:pr-[10vw] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
           {displayProjects.map((project: any, i) => (
-            <div key={`${project.slug || project.title || project.name}-${i}`} className="w-full lg:w-[420px] xl:w-[480px]">
+            <div key={`${project.slug || project.title || project.name}-${i}`} className="w-[82vw] sm:w-[360px] flex-shrink-0 snap-center lg:w-[420px] xl:w-[480px]">
               <ProjectCard project={project} index={i} inView={inView} isSanity={isSanity} />
             </div>
           ))}
+        </div>
+        <div className="mt-2 flex items-center gap-2 text-[#3F3F46]/45 text-[10px] uppercase tracking-[0.18em] lg:hidden" style={{ fontFamily: "var(--font-josefin)" }}>
+          <span>Swipe sideways to explore</span>
+          <ArrowRight size={11} className="text-[#E86F16]" />
         </div>
       </div>
     </section>

@@ -10,12 +10,13 @@ const projects = [
   {
     name: "Trishabh Miraya",
     slug: "trishabh-miraya",
-    location: "Chembur, Mumbai",
+    location: "15th Road, Chembur, Mumbai",
     type: "2 & 4 BHK Luxury Residences",
     price: "Price on Request",
     status: "Ongoing" as const,
-    area: "2.1 Acres",
+    area: "14 Floors • PT-Slab",
     units: "120",
+    promisedDate: "Dec 2026",
     completion: "Dec 2026",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
@@ -28,10 +29,11 @@ const projects = [
     location: "Chembur, Mumbai",
     type: "2 BHK with Balcony & 2.5 BHK Residences",
     price: "Price on Request",
-    status: "Ongoing" as const,
-    area: "Premium",
+    status: "Completed" as const,
+    area: "8 Floors • Golf View",
     units: "Exclusive",
-    completion: "Dec 2026",
+    promisedDate: "31st Mar 2026",
+    completion: "30th Dec 2025 (OC)",
     bgBase: "#E5E7E6",
     towerColor: "#758079",
     highlight: "#98A8A0",
@@ -44,9 +46,10 @@ const projects = [
     type: "2, 2.5 & 3 BHK Premium Residences",
     price: "Price on Request",
     status: "Completed" as const,
-    area: "1.5 Acres",
+    area: "Basement + 14 Floors",
     units: "Towers Riviera & Cypress",
-    completion: "Completed",
+    promisedDate: "30th Dec 2022 / 2025",
+    completion: "29th Nov 2024 (OC)",
     bgBase: "#E8E2D8",
     towerColor: "#7A6B5B",
     highlight: "#B89860",
@@ -61,7 +64,8 @@ const projects = [
     status: "Completed" as const,
     area: "Basement + 14 Floors",
     units: "Wing A (1 BHK)",
-    completion: "Completed",
+    promisedDate: "30th Dec 2025",
+    completion: "29th Nov 2024 (OC)",
     bgBase: "#DFE5E8",
     towerColor: "#6A7B8C",
     highlight: "#8BA4B8",
@@ -74,9 +78,10 @@ const projects = [
     type: "3 & 4 BHK Luxury Residences",
     price: "Price on Request",
     status: "Completed" as const,
-    area: "Premium",
+    area: "13 Floors",
     units: "Exclusive",
-    completion: "Completed",
+    promisedDate: "31st Dec 2019",
+    completion: "16th Mar 2019 (OC)",
     bgBase: "#DFE3E0",
     towerColor: "#6B7A75",
     highlight: "#98B8AC",
@@ -130,12 +135,12 @@ const projects = [
   {
     name: "Trishabh Sagar",
     slug: "trishabh-sagar",
-    location: "Chembur, Mumbai",
+    location: "Palm Beach Rd., Vashi",
     type: "Premium Residences",
     price: "Price on Request",
     status: "Completed" as const,
-    area: "Premium",
-    units: "Exclusive",
+    area: "Stilt + 27 Floors, 4 Wings",
+    units: "2 Acres",
     completion: "Completed",
     bgBase: "#E6E4DF",
     towerColor: "#7C756B",
@@ -160,12 +165,12 @@ const projects = [
   {
     name: "Metro Hotel",
     slug: "metro-hotel",
-    location: "Mumbai",
+    location: "Shreenathji, Rajasthan",
     type: "Boutique Hospitality Landmark",
     price: "Price on Request",
     status: "Completed" as const,
-    area: "Hospitality",
-    units: "Exclusive Suites",
+    area: "G + 5",
+    units: "32 Rooms",
     completion: "Completed",
     bgBase: "#E2DFD8",
     towerColor: "#8C7A68",
@@ -413,6 +418,31 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
                           </div>
                         </div>
                         
+                        {(project.promisedDate || (project.completion && project.completion !== "Completed")) && (
+                          <div className="mb-6 pt-5 border-t border-[#E7E2D9] grid grid-cols-2 gap-4">
+                            {project.promisedDate && (
+                              <div>
+                                <div className="text-[#3F3F46]/45 mb-1" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                                  Promised Date
+                                </div>
+                                <div className="text-[#161616] font-medium" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}>
+                                  {project.promisedDate}
+                                </div>
+                              </div>
+                            )}
+                            {project.completion && project.completion !== "Completed" && (
+                              <div>
+                                <div className="text-[#3F3F46]/45 mb-1" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
+                                  {project.status === "Completed" ? "OC / Completion" : "Completion"}
+                                </div>
+                                <div className="text-[#E86F16] font-semibold" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}>
+                                  {project.completion}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        )}
+
                         <div className="pt-6 border-t border-[#E7E2D9] flex items-center justify-between">
                           <div>
                             <div className="text-[#3F3F46]/40 mb-1.5" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.15em", textTransform: "uppercase" }}>

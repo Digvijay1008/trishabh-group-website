@@ -144,17 +144,18 @@ export default function WhySection() {
             </motion.div>
           </div>
 
-          {/* Right Column — 2x2 Grid of 4 Pure Luxury Architectural Cards (7 cols) */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-            {pillars.map(({ no, title, icon: Icon, body, tag }, i) => (
-              <motion.div
-                key={no}
-                initial={{ opacity: 0, y: 36 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: EASE_OUT_EXPO }}
-                className="group bg-white rounded-2xl border border-[#E7E2D9] p-7 sm:p-8 flex flex-col justify-between hover:border-[#E86F16]/50 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(232,111,22,0.12)] transition-all duration-500 relative overflow-hidden"
-                style={{ minHeight: "260px" }}
-              >
+          {/* Right Column — Horizontal Swipe Carousel on Mobile, 2x2 Grid on Desktop */}
+          <div className="lg:col-span-7">
+            <div className="flex flex-row overflow-x-auto sm:overflow-visible sm:grid sm:grid-cols-2 gap-4 sm:gap-6 pb-4 sm:pb-0 -mx-6 px-6 sm:mx-0 sm:px-0 snap-x snap-mandatory sm:snap-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {pillars.map(({ no, title, icon: Icon, body, tag }, i) => (
+                <motion.div
+                  key={no}
+                  initial={{ opacity: 0, y: 36 }}
+                  animate={inView ? { opacity: 1, y: 0 } : {}}
+                  transition={{ duration: 0.8, delay: 0.15 + i * 0.1, ease: EASE_OUT_EXPO }}
+                  className="w-[82vw] flex-shrink-0 sm:w-auto snap-center group bg-white rounded-2xl border border-[#E7E2D9] p-7 sm:p-8 flex flex-col justify-between hover:border-[#E86F16]/50 hover:-translate-y-1.5 hover:shadow-[0_20px_40px_-15px_rgba(232,111,22,0.12)] transition-all duration-500 relative overflow-hidden"
+                  style={{ minHeight: "260px" }}
+                >
                 {/* Subtle top hover reveal line */}
                 <div className="absolute top-0 left-0 w-0 h-[2px] bg-[#E86F16] group-hover:w-full transition-all duration-500" />
 
@@ -207,6 +208,11 @@ export default function WhySection() {
                 </div>
               </motion.div>
             ))}
+            </div>
+            <div className="mt-2 flex items-center gap-2 text-[#3F3F46]/45 text-[10px] uppercase tracking-[0.18em] sm:hidden" style={{ fontFamily: "var(--font-josefin)" }}>
+              <span>Swipe sideways to explore</span>
+              <ArrowRight size={11} className="text-[#E86F16]" />
+            </div>
           </div>
 
         </div>
