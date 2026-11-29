@@ -64,9 +64,9 @@ export default function Navbar() {
         initial={{ y: -100, opacity: 0, x: "-50%" }}
         animate={{ y: 0, opacity: 1, x: "-50%" }}
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        className={`fixed top-6 left-1/2 z-50 transition-all duration-500 w-full lg:w-max px-4 lg:px-0`}
+        className={`fixed top-3.5 lg:top-6 left-1/2 z-50 transition-all duration-500 w-full lg:w-max px-3.5 lg:px-0`}
       >
-        <div className={`rounded-full p-2 pl-5 pr-2 flex items-center justify-between lg:justify-start lg:gap-8 border border-white/80 transition-all duration-500 ${
+        <div className={`rounded-full py-1.5 pl-4 pr-1.5 lg:p-2 lg:pl-5 lg:pr-2 flex items-center justify-between lg:justify-start lg:gap-8 border border-white/80 transition-all duration-500 ${
           scrolled 
             ? "bg-white/95 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.12)]" 
             : "bg-white/90 backdrop-blur-md shadow-lg"
@@ -78,8 +78,7 @@ export default function Navbar() {
               alt="Trishabh Group"
               width={160}
               height={48}
-              className="w-auto object-contain transition-opacity duration-300 group-hover:opacity-80"
-              style={{ height: "clamp(36px, 4.5vh, 52px)" }}
+              className="w-auto h-8 lg:h-[clamp(38px,4.5vh,52px)] object-contain transition-opacity duration-300 group-hover:opacity-80"
               priority
             />
           </Link>

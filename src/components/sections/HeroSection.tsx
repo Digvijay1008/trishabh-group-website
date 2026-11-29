@@ -25,7 +25,7 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative bg-[#0d0d0d] overflow-hidden flex flex-col justify-center"
+      className="relative bg-[#0d0d0d] overflow-hidden flex flex-col justify-end lg:justify-center"
       style={{ minHeight: "100svh" }}
     >
       {/* ── Full-Bleed Cinematic Background Video ── */}
@@ -37,7 +37,7 @@ export default function HeroSection() {
           playsInline
           preload="auto"
           aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
+          className="absolute inset-0 w-full h-full object-cover object-[68%_center] lg:object-center"
         >
           <source src="/hero-video.mp4" type="video/mp4" />
         </video>
@@ -45,12 +45,12 @@ export default function HeroSection() {
         {/* Desktop Gradient: deep dark on left 60% for crisp typography, open on right for cinematic building */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/65 to-transparent w-full lg:w-[62%] hidden lg:block" />
 
-        {/* Mobile Gradient: full vertical shade so text remains clear */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/65 to-black/85 lg:hidden" />
+        {/* Mobile Gradient: clear architectural video at top/center, rich dark scrim behind bottom typography */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/60 to-[#0d0d0d]/35 lg:hidden" />
       </div>
 
-      {/* ── Main Hero Typography & CTAs (Strictly Left-Aligned) ── */}
-      <div className="relative z-10 w-full px-6 sm:px-12 md:px-16 lg:px-20 xl:px-28 pt-28 sm:pt-32 lg:pt-36 pb-16 flex flex-col justify-center items-start text-left">
+      {/* ── Main Hero Typography & CTAs (Strictly Left-Aligned, clear of right sidebar on mobile) ── */}
+      <div className="relative z-10 w-full pl-6 pr-14 sm:px-12 md:px-16 lg:px-20 xl:px-28 pt-28 pb-12 sm:py-28 lg:pt-36 lg:pb-16 flex flex-col justify-end lg:justify-center items-start text-left">
         <motion.div
           variants={container}
           initial="hidden"

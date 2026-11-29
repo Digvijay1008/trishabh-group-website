@@ -22,8 +22,15 @@ async function getPosts() {
   }`;
 
   try {
-    const sanityPosts = await client.fetch(query, {}, { next: { revalidate: 60 } });
-    if (Array.isArray(sanityPosts) && sanityPosts.length > 0) {
+    const rawSanityPosts = await client.fetch(query, {}, { next: { revalidate: 60 } });
+    const sanityPosts = Array.isArray(rawSanityPosts)
+      ? rawSanityPosts.filter(
+          (p: { title?: string; excerpt?: string }) =>
+            p.title?.trim().toLowerCase() !== "hello" &&
+            !p.excerpt?.toLowerCase().includes("sample post")
+        )
+      : [];
+    if (sanityPosts.length > 0) {
       const existingSlugs = new Set(sanityPosts.map((p: { slug: string }) => p.slug));
       return [...sanityPosts, ...BLOG_POSTS.filter((p) => !existingSlugs.has(p.slug))];
     }
