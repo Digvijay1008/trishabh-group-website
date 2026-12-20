@@ -1,41 +1,32 @@
 # Trishabh Group
 
-> Premium real estate developers based in Chembur, Mumbai. Delivering luxury residential and redevelopment projects with a focus on trust, transparency, and timely delivery.
+> Real estate developer in Chembur, Mumbai with 27+ years of legacy (since 1999) and 100% Occupancy Certificate (OC) delivery across all completed projects.
 
-Trishabh Group is a leading real estate developer headquartered in Chembur, Mumbai. Founded over 20 years ago by Mr. K.K. Ahuja and Mr. T.B. Ahuja, the group has successfully delivered numerous premium residential and commercial spaces across Mumbai.
+## About
+- Founded in 1999, based in Chembur, Mumbai, Maharashtra, India.
+- Known for timely delivery, transparent dealings, structural integrity, and 100% OC across all delivered projects.
+- Specializes in luxury residential developments and sensitive housing society redevelopment in Chembur and Mumbai.
 
-## Key Information
-- **Founders:** Mr. K.K. Ahuja & Mr. T.B. Ahuja
-- **Specialization:** Luxury Residences, Redevelopment Projects
-- **Office Location:** 4, Rishabh Shopping Centre, Chembur, Mumbai 400071
-- **Contact:** +91 99203 87722 | info@trishabhgroup.com
+## Key Pages
+- Home: /
+- The Legacy & Leadership: /about
+- All Projects: /projects
+- Ongoing Projects: /projects/current
+- Upcoming Projects: /projects/upcoming
+- Completed Projects: /projects/completed
+- Society Redevelopment: /redevelopment
+- Gallery: /gallery
+- Insights & Blogs: /blogs
+- Careers: /careers
+- Contact & Enquiries: /contact
 
-## Current Projects
-### Trishabh Miraya
-- **Location:** Chembur, Mumbai
-- **Type:** Ultra-luxury 3 & 4 BHK Residences
-- **Highlights:** Vastu compliant, panoramic views, world-class amenities, premium connectivity.
-- **Dedicated Website:** https://trishabhmiraya.com
+## Featured Projects
+- Trishabh Miraya (Ongoing — 2 & 4 BHK Luxury Residences, 15th Road, Chembur, Mumbai; Expected Completion: Dec 2028): /projects/trishabh-miraya
+- Trishabh Aura (Chembur, Mumbai): /projects/trishabh-aura
+- Trishabh Greens (Completed): /projects/trishabh-greens
+- Trishabh Signet (Completed): /projects/trishabh-signet
 
-### Trishabh Aura
-- **Location:** Ghatkopar East, Mumbai
-- **Type:** Premium 2 & 3 BHK Apartments
-- **Highlights:** Smart homes, extensive podium amenities.
-
-### Trishabh Greens
-- **Location:** Deonar, Mumbai
-- **Type:** 2.5 & 3 BHK Eco-luxury Homes
-- **Highlights:** IGBC Green Certified, sprawling landscapes.
-
-## Completed Projects
-- Tulsi Meadows (Chembur)
-- Trishabh Signet (Ghatkopar)
-- Tulsi Classic (Sion)
-- Tulsi Majestic (Chembur)
-
-## Official Links
-- **Website:** https://trishabhgroup.vercel.app
-- **Projects:** https://trishabhgroup.vercel.app/projects
-- **Redevelopment:** https://trishabhgroup.vercel.app/redevelopment
-- **Contact:** https://trishabhgroup.vercel.app/contact
-- **Careers:** https://trishabhgroup.vercel.app/careers
+## Contact
+- Corporate Office: 4, Rishabh Shopping Centre, Opp. Gulmarg Society, Nr. VNP & RC Marg, Chembur Naka, Chembur (E), Mumbai 400071
+- Phone: +91 99203 87722
+- Email: info@trishabh.com
