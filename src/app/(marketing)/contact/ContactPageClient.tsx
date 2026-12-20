@@ -38,7 +38,7 @@ export default function ContactPageClient() {
   };
 
   return (
-    <div className="bg-[#FAF9F7] min-h-[100dvh] pt-16 md:pt-24 md:pt-32 pb-16 md:pb-24">
+    <div className="bg-[#FAF9F7] min-h-[100dvh] pt-24 md:pt-32 pb-16 md:pb-24">
       <div className="container-luxury">
         
         {/* Header */}
@@ -63,7 +63,7 @@ export default function ContactPageClient() {
             className="text-[#161616]"
             style={{
               fontFamily: "var(--font-cinzel)",
-              fontSize: "clamp(3rem, 5vw, 4.5rem)",
+              fontSize: "clamp(2.25rem, 5vw, 4.5rem)",
               fontWeight: 400,
               lineHeight: 1.05,
               letterSpacing: "-0.02em",
@@ -97,12 +97,16 @@ export default function ContactPageClient() {
 
               <div className="flex items-center gap-4">
                 <Phone className="text-[#E86F16] shrink-0" size={20} />
-                <p className="font-inter text-[#3F3F46]">+91 99203 87722</p>
+                <a href="tel:+919920387722" className="font-inter text-[#3F3F46] hover:text-[#E86F16] transition-colors py-1">
+                  +91 99203 87722
+                </a>
               </div>
 
               <div className="flex items-center gap-4">
                 <Mail className="text-[#E86F16] shrink-0" size={20} />
-                <p className="font-inter text-[#3F3F46]">info@trishabh.com</p>
+                <a href="mailto:info@trishabh.com" className="font-inter text-[#3F3F46] hover:text-[#E86F16] transition-colors py-1">
+                  info@trishabh.com
+                </a>
               </div>
             </div>
 

@@ -115,7 +115,7 @@ export default function CareersPageClient({ initialJobs = [] }: { initialJobs?: 
   };
 
   return (
-    <div className="bg-[#FAF9F7] min-h-[100dvh] pt-16 md:pt-24 md:pt-32 pb-16 md:pb-24">
+    <div className="bg-[#FAF9F7] min-h-[100dvh] pt-24 md:pt-32 pb-16 md:pb-24">
       {/* Enhanced Hero */}
       <section className="container-luxury mb-24">
         <div className="max-w-4xl mx-auto text-center">

@@ -84,7 +84,7 @@ export default function MetricsSection() {
             initial={{ opacity: 0, y: 16 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.7, delay: 0.18, ease: EASE_OUT_EXPO }}
-            className="text-white/40 leading-relaxed"
+            className="text-white/65 leading-relaxed"
             style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
           >
             Nearly three decades of delivering on every promise.

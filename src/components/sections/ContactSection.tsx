@@ -114,14 +114,14 @@ export default function ContactSection() {
                 </span>
               </div>
               <div className="sm:col-span-5 flex flex-col gap-4">
-                <div className="flex items-center gap-3">
+                <a href="tel:+919920387722" className="flex items-center gap-3 text-[#3F3F46] hover:text-[#E86F16] transition-colors py-1">
                   <Phone size={16} className="text-[#E86F16] shrink-0" />
-                  <span className="text-[#3F3F46] font-josefin text-sm">+91 99203 87722</span>
-                </div>
-                <div className="flex items-center gap-3">
+                  <span className="font-josefin text-sm">+91 99203 87722</span>
+                </a>
+                <a href="mailto:info@trishabh.com" className="flex items-center gap-3 text-[#3F3F46] hover:text-[#E86F16] transition-colors py-1">
                   <Mail size={16} className="text-[#E86F16] shrink-0" />
-                  <span className="text-[#3F3F46] font-josefin text-sm">info@trishabh.com</span>
-                </div>
+                  <span className="font-josefin text-sm">info@trishabh.com</span>
+                </a>
               </div>
             </motion.div>
 

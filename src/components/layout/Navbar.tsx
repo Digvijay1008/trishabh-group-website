@@ -170,20 +170,23 @@ export default function Navbar() {
           </div>
 
           {/* Mobile Right Controls */}
-          <div className="flex items-center gap-2.5 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <a
               href="https://wa.me/919920387722?text=Hello,%20I%20am%20interested%20in%20Trishabh%20Group%20projects."
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full flex items-center justify-center active:scale-95 transition-transform drop-shadow-sm"
+              className="w-11 h-11 rounded-full flex items-center justify-center active:scale-95 transition-transform drop-shadow-sm"
               aria-label="Chat on WhatsApp"
             >
               <WhatsAppIcon size={34} />
             </a>
             <button
-              className="text-[#161616] p-1"
+              type="button"
+              className="text-[#161616] w-11 h-11 flex items-center justify-center rounded-full hover:bg-black/5 active:scale-95 transition-all"
               onClick={() => setMobileOpen(!mobileOpen)}
-              aria-label="Toggle menu"
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-drawer"
             >
               {mobileOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -195,11 +198,12 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-40 bg-white flex flex-col pt-[90px]"
+            className="fixed inset-0 z-40 bg-white flex flex-col pt-[90px] overscroll-contain"
           >
             <nav className="flex flex-col divide-y divide-[#E7E2D9] px-6 overflow-y-auto">
               {navItems.map((item) => (

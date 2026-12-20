@@ -97,7 +97,7 @@ export default function EnquireSideBar() {
               exit={{ opacity: 0, scale: 0.94, y: 16 }}
               transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-md bg-[#FAF9F7] border border-[#E7E2D9] rounded-2xl shadow-2xl overflow-hidden"
+              className="relative w-full max-w-md max-h-[90dvh] overflow-y-auto bg-[#FAF9F7] border border-[#E7E2D9] rounded-2xl shadow-2xl"
             >
               {/* Top Accent Bar */}
               <div className="h-1.5 w-full bg-[#E86F16]" />

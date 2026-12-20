@@ -121,7 +121,7 @@ export default function Concierge() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1, type: "spring", stiffness: 200, damping: 20 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-5 right-5 z-50 flex flex-col items-center gap-1.5 group cursor-pointer ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
+        className={`fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-50 flex flex-col items-center gap-1.5 group cursor-pointer ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
         aria-label="Open Trishabh Bot"
       >
         <div className="relative w-14 h-14 rounded-full bg-[#161616] hover:bg-[#222222] border border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.4)] flex items-center justify-center p-2.5 group-hover:scale-110 active:scale-95 transition-all duration-300">

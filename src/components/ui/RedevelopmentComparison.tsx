@@ -77,7 +77,7 @@ export default function RedevelopmentComparison() {
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
         onKeyDown={handleKeyDown}
-        className="relative w-full aspect-video rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden border border-[#E7E2D9] shadow-[0_20px_50px_-15px_rgba(22,22,22,0.12)] bg-[#F3EFE8] select-none cursor-ew-resize touch-none focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86F16]"
+        className="relative w-full aspect-video rounded-[1.5rem] lg:rounded-[2rem] overflow-hidden border border-[#E7E2D9] shadow-[0_20px_50px_-15px_rgba(22,22,22,0.12)] bg-[#F3EFE8] select-none cursor-ew-resize touch-pan-y focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E86F16]"
       >
         {/* Base Layer: AFTER (Client's Redeveloped Residence) */}
         <Image
