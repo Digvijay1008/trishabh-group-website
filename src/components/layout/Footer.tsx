@@ -97,23 +97,23 @@ export default function Footer() {
                 <Image
                   src="/logo.png"
                   alt="Trishabh Group"
-                  width={160}
-                  height={54}
-                  className="h-11 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
+                  width={320}
+                  height={108}
+                  className="h-20 sm:h-24 w-auto object-contain transition-opacity duration-300 group-hover:opacity-90"
                 />
               </Link>
               <p
                 className="text-white/60 leading-relaxed text-sm max-w-md"
                 style={{ fontFamily: "var(--font-josefin)" }}
               >
-                Since 1999, Trishabh Group has been crafting Mumbai&apos;s most prestigious addresses with unmatched trust, 100% OC delivery, and precision engineering.
+                Since 1999, Trishabh Group has been crafting Mumbai&apos;s most prestigious addresses with unmatched trust, 100% OC on all delivered projects, and precision engineering.
               </p>
 
               {/* Trust Badge Pill */}
               <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-white/70 text-xs">
                 <span className="w-2 h-2 rounded-full bg-[#E86F16] animate-pulse" />
                 <span style={{ fontFamily: "var(--font-josefin)", letterSpacing: "0.08em" }}>
-                  100% OC TRACK RECORD • MUMBAI
+                  100% OC ON ALL DELIVERED PROJECTS • MUMBAI
                 </span>
               </div>
             </div>
@@ -263,34 +263,30 @@ export default function Footer() {
 
         {/* ── Bottom Bar ── */}
         <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="flex flex-col gap-2 max-w-2xl">
-            <div className="flex items-center gap-2">
-              <ShieldCheck size={14} className="text-[#E86F16] flex-shrink-0" />
-              <p
-                className="text-white/45 text-xs font-medium"
-                style={{ fontFamily: "var(--font-josefin)" }}
-              >
-                © {year} Trishabh Group. All Rights Reserved.
-              </p>
-            </div>
+          <div className="flex items-center gap-2">
+            <ShieldCheck size={14} className="text-[#E86F16] flex-shrink-0" />
             <p
-              className="text-white/30 text-[11px] leading-relaxed"
+              className="text-white/45 text-xs font-medium"
               style={{ fontFamily: "var(--font-josefin)" }}
             >
-              This project is registered under MahaRERA. Registration details are available on the website maharera.mahaonline.gov.in. The images shown are for representational purposes only.
+              © {year} Trishabh Group. All Rights Reserved.
             </p>
           </div>
 
           <div className="flex items-center gap-6 flex-wrap">
             <div className="flex items-center gap-5">
-              {["Privacy Policy", "Terms of Use", "Disclaimer"].map((item) => (
+              {[
+                { label: "Privacy Policy", href: "/privacy-policy" },
+                { label: "Terms of Use", href: "/terms" },
+                { label: "Disclaimer", href: "/disclaimer" },
+              ].map((item) => (
                 <Link
-                  key={item}
-                  href="#"
+                  key={item.label}
+                  href={item.href}
                   className="text-white/40 hover:text-white text-xs transition-colors duration-200 whitespace-nowrap"
                   style={{ fontFamily: "var(--font-josefin)" }}
                 >
-                  {item}
+                  {item.label}
                 </Link>
               ))}
             </div>

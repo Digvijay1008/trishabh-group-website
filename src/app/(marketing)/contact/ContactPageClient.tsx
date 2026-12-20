@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, MapPin, Phone, Mail, Check } from "lucide-react";
 import { EASE_OUT_EXPO } from "@/lib/easing";
+import { submitLeadForm } from "@/lib/submitForm";
 
 export default function ContactPageClient() {
   const [formData, setFormData] = useState({
@@ -14,10 +15,26 @@ export default function ContactPageClient() {
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simulate submission
-    setIsSubmitted(true);
+    setIsSubmitting(true);
+    try {
+      const result = await submitLeadForm({
+        formType: "Contact Page Enquiry",
+        ...formData,
+      });
+      if (result.success) {
+        setIsSubmitted(true);
+      } else {
+        alert(result.message || "Unable to send message right now. Please call +91 99203 87722.");
+      }
+    } catch {
+      alert("Network error. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -52,7 +69,7 @@ export default function ContactPageClient() {
               letterSpacing: "-0.02em",
             }}
           >
-            Schedule a <em style={{ fontStyle: "normal", color: "#E86F16" }}>Private Viewing</em>
+            Get in <em style={{ fontStyle: "normal", color: "#E86F16" }}>Touch</em>
           </motion.h1>
         </div>
 
@@ -137,7 +154,7 @@ export default function ContactPageClient() {
                   onSubmit={handleSubmit}
                 >
                   <h3 className="font-cormorant text-2xl text-[#161616] mb-6 border-b border-[#E7E2D9] pb-4">
-                    Send us a message
+                    Enquire Now
                   </h3>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -169,9 +186,14 @@ export default function ContactPageClient() {
                     <label className="block text-xs uppercase tracking-widest text-[#3F3F46]/60 mb-2 font-inter">Mobile Number *</label>
                     <input
                       type="tel"
+                      inputMode="numeric"
+                      minLength={10}
+                      maxLength={10}
+                      pattern="[0-9]{10}"
+                      title="Please enter a valid 10-digit mobile number"
                       value={formData.phone}
-                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      placeholder="+91 99203 87722"
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value.replace(/[^0-9]/g, "").slice(0, 10) })}
+                      placeholder="10-digit mobile number (e.g. 9920387722)"
                       className="w-full bg-[#FAF9F7] border border-[#E7E2D9] px-4 py-3 font-inter text-sm text-[#161616] focus:outline-none focus:border-[#E86F16] transition-colors rounded-sm placeholder:text-[#3F3F46]/30"
                       required
                     />
@@ -195,7 +217,8 @@ export default function ContactPageClient() {
                     
                     <button
                       type="submit"
-                      className="group flex items-center justify-center gap-3 bg-[#E86F16] text-white rounded-full hover:bg-[#D4610F] transition-all duration-300 w-full sm:w-auto"
+                      disabled={isSubmitting}
+                      className="group flex items-center justify-center gap-3 bg-[#E86F16] disabled:opacity-60 text-white rounded-full hover:bg-[#D4610F] transition-all duration-300 w-full sm:w-auto cursor-pointer"
                       style={{ padding: "8px 8px 8px 24px" }}
                     >
                       <span className="font-inter text-[11px] tracking-[0.15em] uppercase font-semibold mt-0.5">

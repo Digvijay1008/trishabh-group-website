@@ -50,3 +50,20 @@ export async function getProject(slug: string) {
   }
 }
 
+export async function getJobs() {
+  const query = `*[_type == "job" && isActive != false] | order(_createdAt desc) {
+    "_id": _id,
+    title,
+    department,
+    location,
+    type,
+    experience,
+    description
+  }`;
+  try {
+    return await client.fetch(query, {}, { next: { revalidate: 60 } });
+  } catch {
+    return [];
+  }
+}
+

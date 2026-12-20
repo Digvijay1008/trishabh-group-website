@@ -1,11 +1,23 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { EASE_OUT_EXPO } from "@/lib/easing";
 
 export default function HeroSection() {
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const updateSrc = () => {
+      setVideoSrc(mq.matches ? "/hero-video-mobile.mp4" : "/hero-video.mp4");
+    };
+    updateSrc();
+    mq.addEventListener("change", updateSrc);
+    return () => mq.removeEventListener("change", updateSrc);
+  }, []);
   const container = {
     hidden: { opacity: 0 },
     show: {
@@ -28,19 +40,22 @@ export default function HeroSection() {
       className="relative bg-[#0d0d0d] overflow-hidden flex flex-col justify-end lg:justify-center"
       style={{ minHeight: "100svh" }}
     >
-      {/* ── Full-Bleed Cinematic Background Video ── */}
+      {/* ── Full-Bleed Cinematic Background Video (Desktop 16:9 & Mobile 9:16) ── */}
       <div className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-[68%_center] lg:object-center"
-        >
-          <source src="/hero-video.mp4" type="video/mp4" />
-        </video>
+        {videoSrc && (
+          <video
+            key={videoSrc}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          >
+            <source src={videoSrc} type="video/mp4" />
+          </video>
+        )}
 
         {/* Desktop Gradient: deep dark on left 60% for crisp typography, open on right for cinematic building */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/65 to-transparent w-full lg:w-[62%] hidden lg:block" />
@@ -100,10 +115,10 @@ export default function HeroSection() {
               fontStyle: "normal",
             }}
           >
-            25+ years of thoughtful development, uncompromising craftsmanship and a belief that the finest spaces are built to stand the test of time.
+            27+ years of thoughtful development, uncompromising craftsmanship and a belief that the finest spaces are built to stand the test of time.
           </motion.p>
 
-          {/* CTAs */}
+          {/* CTA */}
           <motion.div variants={item} className="flex flex-wrap items-center gap-5 sm:gap-7 pt-2">
             <Link
               href="/projects"
@@ -119,17 +134,6 @@ export default function HeroSection() {
             >
               Our Portfolio
               <ArrowRight size={13} className="transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0" />
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors duration-300 group text-xs uppercase tracking-[0.16em] font-medium"
-              style={{
-                fontFamily: "var(--font-josefin)",
-                fontStyle: "normal",
-              }}
-            >
-              Contact Us
-              <ArrowRight size={12} className="opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 flex-shrink-0" />
             </Link>
           </motion.div>
         </motion.div>

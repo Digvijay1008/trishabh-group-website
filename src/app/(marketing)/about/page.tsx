@@ -3,7 +3,7 @@ import AboutPageClient from "./AboutPageClient";
 
 export const metadata: Metadata = {
   title: "The Legacy | Trishabh Group",
-  description: "Learn about Trishabh Group's 25-year legacy of building luxury real estate landmarks in Mumbai with a 100% OC track record.",
+  description: "Learn about Trishabh Group's 27+ year legacy of building luxury real estate landmarks in Mumbai with 100% OC on all delivered projects.",
 };
 
 export default function AboutPage() {

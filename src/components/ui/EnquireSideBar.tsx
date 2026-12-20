@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Mail, ArrowRight, X, CheckCircle2, Phone } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { submitLeadForm } from "@/lib/submitForm";
 
 export default function EnquireSideBar() {
   const [open, setOpen] = useState(false);
@@ -19,9 +20,21 @@ export default function EnquireSideBar() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    await new Promise((r) => setTimeout(r, 700));
-    setSubmitting(false);
-    setSubmitted(true);
+    try {
+      const result = await submitLeadForm({
+        formType: "Floating Enquire Now Popup",
+        ...form,
+      });
+      if (result.success) {
+        setSubmitted(true);
+      } else {
+        alert(result.message || "Unable to send enquiry right now. Please call +91 99203 87722.");
+      }
+    } catch {
+      alert("Network error. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleClose = () => {

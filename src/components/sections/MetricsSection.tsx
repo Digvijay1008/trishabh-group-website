@@ -6,9 +6,9 @@ import { gsap } from "gsap";
 import { EASE_OUT_EXPO } from "@/lib/easing";
 
 const metrics = [
-  { value: 25, suffix: "+", label: "Years of\nExcellence" },
+  { value: 27, suffix: "+", label: "Years of\nExcellence" },
   { value: 15, suffix: "+", label: "Projects\nDelivered" },
-  { value: 100, suffix: "%", label: "OC Received\nProjects" },
+  { value: 100, suffix: "%", label: "OC on All\nDelivered Projects" },
 ];
 
 function Counter({ target, start }: { target: number; start: boolean }) {
@@ -87,8 +87,8 @@ export default function MetricsSection() {
             className="text-white/40 leading-relaxed"
             style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
           >
-            Two and a half decades of delivering on every promise.
-            Every project completed on time, every OC received, every family settled.
+            Nearly three decades of delivering on every promise.
+            Every project completed on time, 100% OC on all delivered projects, every family settled.
           </motion.p>
         </div>
 

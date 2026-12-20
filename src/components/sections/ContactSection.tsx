@@ -7,11 +7,12 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { ArrowRight, Phone, Mail, MapPin, ShieldCheck } from "lucide-react";
 import { EASE_OUT_EXPO } from "@/lib/easing";
+import { submitLeadForm } from "@/lib/submitForm";
 
 const schema = z.object({
-  name: z.string().min(2, "Please enter your full name"),
-  email: z.string().email("Please enter a valid email address"),
-  phone: z.string().min(10, "Please enter a valid mobile number"),
+  name: z.string().trim().min(2, "Please enter your full name"),
+  email: z.string().trim().email("Please enter a valid email address"),
+  phone: z.string().regex(/^[0-9]{10}$/, "Please enter a valid 10-digit mobile number"),
   remarks: z.string().optional(),
 });
 
@@ -32,8 +33,17 @@ export default function ContactSection() {
     formState: { errors, isSubmitting, isSubmitSuccessful },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
-  const onSubmit = async (_data: FormData) => {
-    await new Promise((r) => setTimeout(r, 1000));
+  const onSubmit = async (data: FormData) => {
+    const result = await submitLeadForm({
+      formType: "Homepage Enquiry",
+      name: data.name,
+      email: data.email,
+      phone: data.phone,
+      remarks: data.remarks || "",
+    });
+    if (!result.success) {
+      throw new Error(result.message || "Failed to send enquiry");
+    }
   };
 
   return (
@@ -76,8 +86,8 @@ export default function ContactSection() {
                 letterSpacing: "-0.02em",
               }}
             >
-              Schedule a<br />
-              <em style={{ fontStyle: "normal", color: "#E86F16" }}>Site Visit.</em>
+              Get in<br />
+              <em style={{ fontStyle: "normal", color: "#E86F16" }}>Touch.</em>
             </motion.h2>
 
             <motion.p
@@ -88,24 +98,22 @@ export default function ContactSection() {
               style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
             >
               Share your details and our relationship manager will connect
-              with you within 24 hours to schedule a personalised site visit.
+              with you within 24 hours.
             </motion.p>
 
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.7, delay: 0.18, ease: EASE_OUT_EXPO }}
-              className="mb-8 grid grid-cols-1 sm:grid-cols-2 gap-6"
+              className="mb-8 grid grid-cols-1 sm:grid-cols-12 gap-6 items-start"
             >
-              <div className="flex items-start gap-3">
+              <div className="sm:col-span-7 flex items-start gap-3">
                 <MapPin size={16} className="text-[#E86F16] mt-1 shrink-0" />
-                <span className="text-[#3F3F46] font-josefin text-sm leading-relaxed">
-                  4, Rishabh shopping centre,<br />
-                  Opp. Gulmarg society, Nr. VNP & RC marg,<br />
-                  Chembur naka, Chembur (E), Mumbai 400071
+                <span className="text-[#3F3F46] font-josefin text-sm leading-relaxed text-justify">
+                  4, Rishabh shopping centre, Opp. Gulmarg society, Nr. VNP &amp; RC marg, Chembur naka, Chembur (E), Mumbai 400071
                 </span>
               </div>
-              <div className="flex flex-col gap-4">
+              <div className="sm:col-span-5 flex flex-col gap-4">
                 <div className="flex items-center gap-3">
                   <Phone size={16} className="text-[#E86F16] shrink-0" />
                   <span className="text-[#3F3F46] font-josefin text-sm">+91 99203 87722</span>
@@ -181,7 +189,7 @@ export default function ContactSection() {
                       className="text-[#161616] text-2xl sm:text-3xl font-medium tracking-tight"
                       style={{ fontFamily: "var(--font-cinzel)" }}
                     >
-                      Request a Consultation
+                      Enquire Now
                     </h3>
                   </div>
 
@@ -238,10 +246,16 @@ export default function ContactSection() {
                         Mobile Number *
                       </label>
                       <input
-                        {...register("phone")}
+                        {...register("phone", {
+                          onChange: (e) => {
+                            e.target.value = e.target.value.replace(/[^0-9]/g, "").slice(0, 10);
+                          },
+                        })}
                         type="tel"
+                        inputMode="numeric"
+                        maxLength={10}
                         className={inputCls}
-                        placeholder="+91 98765 43210"
+                        placeholder="10-digit mobile number (e.g. 9876543210)"
                         style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}
                       />
                       {errors.phone && (

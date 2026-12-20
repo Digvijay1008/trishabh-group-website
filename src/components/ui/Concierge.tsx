@@ -121,10 +121,10 @@ export default function Concierge() {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 1, type: "spring", stiffness: 200, damping: 20 }}
         onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#161616] hover:bg-[#222222] border border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.4)] flex items-center justify-center p-2.5 hover:scale-110 active:scale-95 transition-all duration-300 group ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
+        className={`fixed bottom-5 right-5 z-50 flex flex-col items-center gap-1.5 group cursor-pointer ${isOpen ? "pointer-events-none opacity-0 scale-75" : ""}`}
         aria-label="Open Trishabh Bot"
       >
-        <div className="relative w-full h-full flex items-center justify-center">
+        <div className="relative w-14 h-14 rounded-full bg-[#161616] hover:bg-[#222222] border border-white/20 shadow-[0_10px_35px_rgba(0,0,0,0.4)] flex items-center justify-center p-2.5 group-hover:scale-110 active:scale-95 transition-all duration-300">
           <Image
             src="/images/trishabh-emblem.png"
             alt="Trishabh Group"
@@ -133,14 +133,12 @@ export default function Concierge() {
             className="object-contain group-hover:scale-110 transition-transform duration-300"
             priority
           />
+          {/* Pulsing Active Status Dot */}
+          <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-500 border-2 border-[#161616] rounded-full animate-pulse" />
         </div>
-        
-        {/* Pulsing Status Dot */}
-        <span className="absolute -top-0.5 -right-0.5 w-3.5 h-3.5 bg-[#E86F16] border-2 border-[#161616] rounded-full animate-pulse" />
 
-        {/* Hover Tooltip */}
         <span
-          className="absolute right-[calc(100%+12px)] whitespace-nowrap bg-[#161616] text-white px-3.5 py-1.5 rounded-full text-xs font-medium opacity-0 pointer-events-none group-hover:opacity-100 transition-opacity duration-300 shadow-xl border border-white/10"
+          className="px-2.5 py-0.5 rounded-full bg-[#161616]/90 border border-white/15 text-white text-[9px] uppercase tracking-[0.14em] font-medium shadow-md backdrop-blur-sm"
           style={{ fontFamily: "var(--font-josefin)" }}
         >
           Trishabh Bot

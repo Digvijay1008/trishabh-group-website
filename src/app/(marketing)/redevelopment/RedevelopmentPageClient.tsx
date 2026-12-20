@@ -64,7 +64,7 @@ export default function RedevelopmentPageClient() {
             transition={{ duration: 0.8, delay: 0.2, ease: EASE_OUT_EXPO }}
             className="mt-6 text-[#3F3F46]/80 font-inter max-w-2xl mx-auto leading-relaxed"
           >
-            With over two decades of expertise in transforming old societies into modern luxury landmarks, we ensure a seamless, transparent, and rewarding redevelopment process for all members.
+            With nearly three decades of expertise in transforming old societies into modern luxury landmarks, we ensure a seamless, transparent, and rewarding redevelopment process for all members.
           </motion.p>
         </div>
 

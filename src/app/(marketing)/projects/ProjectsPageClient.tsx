@@ -16,8 +16,7 @@ const projects = [
     status: "Ongoing" as const,
     area: "14 Floors • PT-Slab",
     units: "120",
-    promisedDate: "Dec 2026",
-    completion: "Dec 2026",
+    completion: "Dec 2028",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
     highlight: "#C8A870",
@@ -259,7 +258,7 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
     <div className="bg-[#FAF9F7] min-h-[100dvh] pt-12 pb-20 md:pb-32">
       <div className="container-luxury max-w-6xl">
         {/* Header - Editorial Split Style */}
-        <div className="mb-24 lg:mb-32 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-12">
+        <div className="mb-10 lg:mb-14 flex flex-col md:flex-row md:items-end justify-between gap-8 pt-12">
           <div>
             <motion.div
               initial={{ opacity: 0, y: 16 }}
@@ -304,8 +303,34 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
             className="max-w-xs text-[#3F3F46]/70 pb-3"
             style={{ fontFamily: "var(--font-josefin)", fontSize: "1.125rem", lineHeight: 1.6 }}
           >
-            Since 1999, we have been crafting Mumbai's skyline with an unwavering 100% OC track record.
+            Since 1999, we have been crafting Mumbai&apos;s skyline with 100% OC on all delivered projects.
           </motion.p>
+        </div>
+
+        {/* Category Switcher Tabs */}
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-12 lg:mb-16">
+          {[
+            { label: "All Projects", href: "/projects", key: undefined },
+            { label: "Current Projects", href: "/projects/current", key: "current" },
+            { label: "Upcoming Projects", href: "/projects/upcoming", key: "upcoming" },
+            { label: "Completed Projects", href: "/projects/completed", key: "completed" },
+          ].map((tab) => {
+            const isActive = category === tab.key;
+            return (
+              <Link
+                key={tab.label}
+                href={tab.href}
+                className={`px-5 py-2.5 rounded-full text-[11px] uppercase tracking-[0.15em] font-medium transition-all duration-300 border ${
+                  isActive
+                    ? "bg-[#161616] text-white border-[#161616] shadow-md"
+                    : "bg-white text-[#3F3F46] border-[#E7E2D9] hover:border-[#E86F16] hover:text-[#E86F16]"
+                }`}
+                style={{ fontFamily: "var(--font-josefin)" }}
+              >
+                {tab.label}
+              </Link>
+            );
+          })}
         </div>
 
         {/* 2-Column Grid Gallery */}
@@ -433,7 +458,7 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
                             {project.completion && project.completion !== "Completed" && (
                               <div>
                                 <div className="text-[#3F3F46]/45 mb-1" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.625rem", letterSpacing: "0.14em", textTransform: "uppercase" }}>
-                                  {project.status === "Completed" ? "OC / Completion" : "Completion"}
+                                  {project.status === "Completed" ? "OC / Completion" : "Expected Completion"}
                                 </div>
                                 <div className="text-[#E86F16] font-semibold" style={{ fontFamily: "var(--font-josefin)", fontSize: "0.9375rem" }}>
                                   {project.completion}
@@ -468,6 +493,27 @@ export default function ProjectsPageClient({ category, initialProjects = [] }: P
             );
           })}
         </div>
+
+        {category === "current" && (
+          <div className="mt-16 pt-12 border-t border-[#E7E2D9] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+            <div>
+              <span className="text-[#E86F16] text-[10px] tracking-[0.2em] uppercase font-semibold block mb-1.5" style={{ fontFamily: "var(--font-josefin)" }}>
+                Proof of Delivery
+              </span>
+              <h3 className="text-2xl text-[#161616]" style={{ fontFamily: "var(--font-cinzel)" }}>
+                Explore Our Completed Projects
+              </h3>
+            </div>
+            <Link
+              href="/projects/completed"
+              className="inline-flex items-center gap-3 bg-[#161616] hover:bg-[#E86F16] text-white px-7 py-3.5 rounded-full text-[11px] uppercase tracking-[0.16em] font-medium transition-colors duration-300 shadow-md"
+              style={{ fontFamily: "var(--font-josefin)" }}
+            >
+              <span>View Completed Projects</span>
+              <ArrowRight size={13} />
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   );

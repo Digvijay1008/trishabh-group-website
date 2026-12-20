@@ -35,7 +35,7 @@ const josefin = Josefin_Sans({
 export const metadata: Metadata = {
   title: "Trishabh Group | Luxury Real Estate Mumbai",
   description:
-    "Trishabh Group builds luxury real estate landmarks across Mumbai with 25+ years of trust, 100% OC delivery, and precision engineering.",
+    "Trishabh Group builds luxury real estate landmarks across Mumbai with 27+ years of trust, 100% OC on all delivered projects, and precision engineering.",
   keywords: ["Trishabh Group", "luxury real estate", "Mumbai", "premium homes", "Chembur", "Powai", "Thane"],
   openGraph: {
     title: "Trishabh Group | Luxury Real Estate Mumbai",

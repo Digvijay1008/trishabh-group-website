@@ -21,8 +21,7 @@ const projects = [
     status: "Ongoing" as const,
     area: "14 Floors • PT-Slab",
     units: "120",
-    promisedDate: "Dec 2026",
-    completion: "Dec 2026",
+    completion: "Dec 2028",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
     highlight: "#C8A870",
@@ -43,6 +42,54 @@ const projects = [
     towerColor: "#758079",
     highlight: "#98A8A0",
     image: "/images/elevations/trishabh-aura.jpg",
+  },
+  {
+    name: "Trishabh Greens",
+    slug: "trishabh-greens",
+    location: "Chembur, Mumbai",
+    type: "2, 2.5 & 3 BHK Premium Residences",
+    price: "Price on Request",
+    status: "Completed" as const,
+    area: "Basement + 14 Floors",
+    units: "Towers Riviera & Cypress",
+    promisedDate: "30th Dec 2022 / 2025",
+    completion: "29th Nov 2024 (OC)",
+    bgBase: "#E8E2D8",
+    towerColor: "#7A6B5B",
+    highlight: "#B89860",
+    image: "/images/elevations/trishabh-greens.jpg",
+  },
+  {
+    name: "Trishabh Crystal",
+    slug: "trishabh-crystal",
+    location: "Chembur, Mumbai",
+    type: "1 BHK Premium Residences",
+    price: "Price on Request",
+    status: "Completed" as const,
+    area: "Basement + 14 Floors",
+    units: "Wing A (1 BHK)",
+    promisedDate: "30th Dec 2025",
+    completion: "29th Nov 2024 (OC)",
+    bgBase: "#DFE5E8",
+    towerColor: "#6A7B8C",
+    highlight: "#8BA4B8",
+    image: "/images/elevations/trishabh-greens.jpg",
+  },
+  {
+    name: "Trishabh Signet",
+    slug: "trishabh-signet",
+    location: "Chembur, Mumbai",
+    type: "3 & 4 BHK Luxury Residences",
+    price: "Price on Request",
+    status: "Completed" as const,
+    area: "13 Floors",
+    units: "Exclusive",
+    promisedDate: "31st Dec 2019",
+    completion: "16th Mar 2019 (OC)",
+    bgBase: "#DFE3E0",
+    towerColor: "#6B7A75",
+    highlight: "#98B8AC",
+    image: "/images/elevations/trishabh-signet.jpg",
   },
 ];
 
@@ -256,49 +303,72 @@ function ProjectCard({
             </div>
           </div>
 
-          <p
-            className="text-[#3F3F46]/70 mb-4"
-            style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem" }}
-          >
-            {project.configurations || project.type || project.shortDescription}
-          </p>
-
-          {/* Promised & Completion / OC Dates */}
-          {(project.promisedDate || project.completion) && (
-            <div className="grid grid-cols-2 gap-3 py-2.5 px-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
-              {project.promisedDate && (
-                <div>
-                  <span
-                    className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    Promised Date
-                  </span>
-                  <span
-                    className="text-[#161616] font-semibold text-[0.8125rem]"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {project.promisedDate}
-                  </span>
-                </div>
-              )}
-              {project.completion && (
-                <div className={project.promisedDate ? "text-right" : ""}>
-                  <span
-                    className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {project.status === "Completed" ? "OC / Completion" : "Completion"}
-                  </span>
-                  <span
-                    className="text-[#E86F16] font-semibold text-[0.8125rem]"
-                    style={{ fontFamily: "var(--font-inter)" }}
-                  >
-                    {project.completion}
-                  </span>
-                </div>
-              )}
+          {/* Single-line configuration + Expected Completion when no Promised Date (e.g. Miraya) */}
+          {!project.promisedDate && project.completion ? (
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 py-2.5 px-3.5 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
+              <span
+                className="text-[#3F3F46]/80 font-medium text-[0.75rem]"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                {project.configurations || project.type || project.shortDescription}
+              </span>
+              <span
+                className="text-[0.6875rem] tracking-[0.06em] text-[#3F3F46]/60 uppercase font-medium whitespace-nowrap"
+                style={{ fontFamily: "var(--font-inter)" }}
+              >
+                Expected Completion:{" "}
+                <strong className="text-[#E86F16] font-semibold normal-case tracking-normal text-[0.75rem]">
+                  {project.completion}
+                </strong>
+              </span>
             </div>
+          ) : (
+            <>
+              <p
+                className="text-[#3F3F46]/70 mb-4"
+                style={{ fontFamily: "var(--font-inter)", fontSize: "0.8125rem" }}
+              >
+                {project.configurations || project.type || project.shortDescription}
+              </p>
+
+              {/* Promised & Completion / OC Dates */}
+              {(project.promisedDate || project.completion) && (
+                <div className="grid grid-cols-2 gap-3 py-2.5 px-4 border-y border-[#E7E2D9] mb-5 bg-[#FAF9F7]/70 -mx-2 rounded-xl">
+                  {project.promisedDate && (
+                    <div>
+                      <span
+                        className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
+                        style={{ fontFamily: "var(--font-inter)" }}
+                      >
+                        Promised Date
+                      </span>
+                      <span
+                        className="text-[#161616] font-semibold text-[0.8125rem]"
+                        style={{ fontFamily: "var(--font-inter)" }}
+                      >
+                        {project.promisedDate}
+                      </span>
+                    </div>
+                  )}
+                  {project.completion && (
+                    <div className={project.promisedDate ? "text-right" : ""}>
+                      <span
+                        className="block text-[#3F3F46]/50 text-[0.5625rem] tracking-[0.14em] uppercase font-medium mb-0.5"
+                        style={{ fontFamily: "var(--font-inter)" }}
+                      >
+                        {project.status === "Completed" ? "OC / Completion" : "Expected Completion"}
+                      </span>
+                      <span
+                        className="text-[#E86F16] font-semibold text-[0.8125rem]"
+                        style={{ fontFamily: "var(--font-inter)" }}
+                      >
+                        {project.completion}
+                      </span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </>
           )}
 
           {/* Action CTA — prominent luxury interactive button */}
@@ -380,7 +450,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
                   textTransform: "uppercase",
                 }}
               >
-                Currently in Development
+                Our Projects
               </span>
             </motion.div>
             <motion.h2
@@ -396,7 +466,7 @@ export default function ProjectsSection({ initialProjects = [] }: { initialProje
                 letterSpacing: "-0.02em",
               }}
             >
-              Ongoing<br /><em style={{ fontStyle: "normal" }}>Projects</em>
+              Featured<br /><em style={{ fontStyle: "normal" }}>Projects</em>
             </motion.h2>
           </div>
 

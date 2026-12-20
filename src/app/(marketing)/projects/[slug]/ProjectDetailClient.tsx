@@ -6,7 +6,7 @@ import { ArrowLeft, CheckCircle2, ChevronRight, Download, ExternalLink, Eye, Map
 import Link from "next/link";
 import Image from "next/image";
 import { EASE_OUT_EXPO } from "@/lib/easing";
-import { notFound } from "next/navigation";
+import { notFound, useRouter } from "next/navigation";
 
 // Mock data (in a real app this would come from a CMS like Sanity)
 const projectsData = {
@@ -19,8 +19,7 @@ const projectsData = {
     status: "Ongoing",
     area: "14 Floors • Chembur's First PT-Slab Project",
     units: "120",
-    promisedDate: "Dec 2026",
-    completion: "Dec 2026",
+    completion: "Dec 2028",
     bgBase: "#EDE9E2",
     towerColor: "#8C7B6B",
     highlight: "#C8A870",
@@ -110,7 +109,7 @@ const projectsData = {
     vision: [
       "Trishabh Crystal offers meticulously designed 1 BHK luxury residences tailored for contemporary urban living in Chembur.",
       "As the signature 1 BHK tower (Wing A) within the Trishabh Greens enclave, Crystal provides smart, highly efficient layouts with abundant natural ventilation and serene golf-view surroundings.",
-      "Seamlessly connected to the Eastern Freeway, monorail station, and BKC, Trishabh Crystal offers 100% OC-received homes ready for peaceful, connected family living.",
+      "Seamlessly connected to the Eastern Freeway, monorail station, and BKC, Trishabh Crystal is part of our 100% OC on all delivered projects, ready for peaceful, connected family living.",
       "Crystal - 1 BHK Residences"
     ],
     amenities: ["Golf View Garden", "Fitness Center", "Indoor Games", "Grand Entrance Lobby", "Advanced 24x7 Security"],
@@ -304,6 +303,7 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
   const isSanity = !!initialProject;
   const project = initialProject || projectsData[slug as keyof typeof projectsData];
   
+  const router = useRouter();
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -311,19 +311,29 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
     notFound();
   }
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/projects");
+    }
+  };
+
   // Fullscreen interactive embed of the dedicated microsite
   if (slug === "trishabh-miraya" || project.dedicatedWebsite) {
     const embedUrl = project.dedicatedWebsite || "https://trishabhmiraya.com/";
     return (
       <div className="fixed inset-0 z-[99999] bg-white w-screen h-[100dvh]">
-        <Link
-          href="/projects"
-          className="fixed top-5 left-5 z-[100000] inline-flex items-center gap-2 bg-[#161616]/90 hover:bg-[#E86F16] text-white px-4 py-2.5 rounded-full text-xs uppercase tracking-wider backdrop-blur-md shadow-2xl transition-all duration-300"
+        <button
+          type="button"
+          onClick={handleBack}
+          aria-label="Go back"
+          className="fixed top-3 left-2.5 z-[100000] inline-flex items-center gap-1.5 bg-[#161616]/85 hover:bg-[#E86F16] text-white px-3 py-1.5 rounded-full text-[10px] uppercase tracking-wider backdrop-blur-md shadow-lg transition-all duration-300 cursor-pointer"
           style={{ fontFamily: "var(--font-josefin)" }}
         >
-          <ArrowLeft size={13} />
-          <span>Trishabh Group</span>
-        </Link>
+          <ArrowLeft size={11} />
+          <span>Back</span>
+        </button>
         <iframe
           title={`Dedicated website for ${project.name || "Trishabh Miraya"}`}
           src={embedUrl}
@@ -594,7 +604,7 @@ export default function ProjectDetailClient({ slug, initialProject }: { slug: st
                     { label: "Project Scale", value: project.area },
                     { label: "Total Residences", value: project.units },
                     { label: "Promised Date", value: project.promisedDate },
-                    { label: project.ocDate ? "OC / Completion Date" : "Completion Date", value: project.ocDate || (project.completion !== "Completed" ? project.completion : null) },
+                    { label: project.ocDate ? "OC / Completion Date" : "Expected Completion Date", value: project.ocDate || (project.completion !== "Completed" ? project.completion : null) },
                     { label: "MahaRERA Number", value: project.maharera },
                   ].filter(stat => stat.value).map(stat => (
                     <div key={stat.label} className="pb-4 border-b border-[#E7E2D9]/60 last:border-b-0 last:pb-0">
